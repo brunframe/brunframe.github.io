@@ -1,15 +1,19 @@
 /* Le collier en scène (sections/collier-en-scene.liquid, assets/collier-en-scene.css) — 30 novembre 2026.
-   Un film en trois plans que le défilement déclenche (il ne tire pas l'image : chaque plan se joue à sa vitesse, comme
-   au cinéma, et se rembobine si l'on remonte). q va de 0 à 1 le long du film :
+   Un film en trois plans qui se joue tout seul, une fois, quand la scène arrive à l'écran (demande du propriétaire, le
+   soir du 30 novembre : « elle n'a pas besoin du scroll pour avancer, elle avance toute seule », « ne force pas les gens
+   à la regarder », et « à la fin ça doit rester sur l'image du collier porté, la vidéo ne recommence pas »). Rien n'est
+   épinglé : on passe devant sans l'attendre. Hors de l'écran il s'arrête ; au retour il reprend au pendentif, tant qu'il
+   n'est pas allé au bout. Une fois au bout, la dernière image (le collier porté, la signature, le lien) reste, pour
+   toujours. Chaque plan se joue à sa vitesse réelle, entre deux arrêts (PAUSES). q va de 0 à 1 le long du film :
      0,00 le pendentif seul ;
      0,06 l'accord : la chaîne descend, se prend dans la bélière et soulève le pendentif (collier-film-accord.mp4) (repos 0,44)
      0,46 la caméra recule d'un trait jusqu'au collier entier (son plan prend le relais du gros plan)            (repos 0,66)
      0,68 la caméra descend vers la femme en filant ; 0,85 le collier tombe et se pose sur elle
-          (collier-film-chute.mp4) ; la signature.                                                                (repos 1)
+          (collier-film-chute.mp4) ; la signature et le lien.                                                     (repos 1)
    Les deux films sont de vraies prises animées (Google Flow, à partir des plans du propriétaire, montées par
    scripts/collier-en-scene/films.py) : leur première et leur dernière image sont les plans fixes de la scène, ils se
    posent dessus en fondu. Quand un film ne peut pas jouer (économie d'énergie de l'iPhone, réseau lent, autre image
-   choisie dans l'éditeur) et quand on remonte, le passage se fait en fondu entre ces deux plans.
+   choisie dans l'éditeur), le passage se fait en fondu entre ces deux plans.
    Entre les films, tout est en 2D dans la toile des plans (1086 x 1448) : le collier tendu est le plan du pendentif et
    une chaîne faite d'un vrai motif de maillons (collier-maillons.webp) répété le long de sa courbe, la bélière
    redessinée par-dessus. Sur la photo portée, un calque (collier-porte-nu.webp, scripts/collier-en-scene/chute.py)
@@ -33,10 +37,10 @@
   const ECART = 3.398, COURBE = 0.635, PENCHE = 0.0061;
   // les moments, le long du film
   const M = { accord: [0.06, 0.44], recul: [0.46, 0.64], bascule: [0.68, 0.84], chute: [0.85, 1] };
-  // le tempo. REPOS : où le film s'arrête et attend le doigt. SEUILS : la part du défilement à partir de laquelle on vise
-  // le repos suivant. PLANS : [début, fin, secondes] de chaque passage (l'accord et la chute : la durée du fondu qui
-  // remplace leur film ; quand le film joue, c'est lui qui donne l'heure).
-  const REPOS = [0, 0.44, 0.66, 1], SEUILS = [0.05, 0.36, 0.6];
+  // le tempo. REPOS : les arrêts du film (le dernier est l'arrivée : il y reste). PAUSES : combien de temps (ms) on reste
+  // aux trois premiers avant le plan suivant. PLANS : [début, fin, secondes] de chaque passage (l'accord et la chute : la
+  // durée du fondu qui remplace leur film ; quand le film joue, c'est lui qui donne l'heure).
+  const REPOS = [0, 0.44, 0.66, 1], PAUSES = [1500, 700, 900];
   const PLANS = [[0, 0.06, 0.3], [0.06, 0.44, 0.9], [0.44, 0.66, 1], [0.66, 0.85, 0.9], [0.85, 1, 0.9]];
   // la photo portée (en pixels de la photo)
   const CADRE_P = [1.4, -369.6, -579.6];            // son cadre final : du bas du visage au haut du buste (celui du film de la chute)
@@ -212,20 +216,16 @@
       else effacer();
     }
 
-    // le défilement choisit le repos visé ; le film y va à sa vitesse, plan après plan (plus vite s'il a du retard, et plus
-    // vite encore à rebours)
-    let vise = 0, q = -1, raf = 0, dernier = 0;
-    const lire = () => { const r = scene.getBoundingClientRect(); return borne(-r.top / Math.max(1, r.height - window.innerHeight)); };
+    // Le film avance seul : q va de repos en repos (REPOS), chaque plan à sa vitesse (PLANS), un film joue quand il y en a un ;
+    // à chaque repos on attend PAUSES[vise], puis on vise le suivant. Au dernier, c'est fini : l'image reste.
+    let vise = 0, q = -1, raf = 0, dernier = 0, attente = 0, reveil = 0, actif = false, fini = false, vu = 0;
     function avancer(but, dt) {
-      const sens = but > q ? 1 : -1;
-      let retard = 0;
-      for (const r of REPOS) if (sens > 0 ? r > q && r < but : r < q && r > but) retard++;
-      let reste = dt * (sens > 0 ? 1 : 2.2) * (1 + 1.5 * retard);
+      let reste = dt;
       for (let n = 0; n < 8 && reste > 0 && q !== but; n++) {
-        const pl = PLANS.find((x) => (sens > 0 ? q >= x[0] && q < x[1] : q > x[0] && q <= x[1]));
+        const pl = PLANS.find((x) => q >= x[0] && q < x[1]);
         if (!pl) { q = but; break; }
-        const arret = sens > 0 ? Math.min(pl[1], but) : Math.max(pl[0], but), vit = (pl[1] - pl[0]) / pl[2], d = Math.abs(arret - q);
-        if (d <= vit * reste) { reste -= d / vit; q = arret; } else { q += sens * vit * reste; reste = 0; }
+        const arret = Math.min(pl[1], but), vit = (pl[1] - pl[0]) / pl[2], d = arret - q;
+        if (d <= vit * reste) { reste -= d / vit; q = arret; } else { q += vit * reste; reste = 0; }
       }
     }
     // un film joue : c'est lui qui donne l'heure. Il n'est montré qu'une fois parti ; s'il est refusé (économie d'énergie)
@@ -236,7 +236,7 @@
       film.el.classList.remove('est-joue');
       film = null;
     }
-    function jouer(f, but, t) {
+    function jouer(f, t) {
       const v = f.el;
       if (film !== f) {
         arreter();
@@ -249,18 +249,17 @@
       const duree = v.duration || 1e9;
       if (v.currentTime > 0.03) v.classList.add('est-joue');
       else if (t - f.depuis > 1200) f.refus = true;
-      v.playbackRate = but > f.q1 ? 1.6 : 1;          // le doigt est déjà plus loin : le film presse le pas
       q = Math.max(q, f.q0 + (f.q1 - f.q0) * Math.min(1, v.currentTime / duree));
       if (v.ended || v.currentTime >= duree - 0.04) { q = f.q1; arreter(); }
     }
-    function image(t) {
-      const dt = Math.min(64, Math.max(1, t - dernier)) / 1000, debut = q < 0, qAvant = q, ou = lire();
+    // la mise au point : à chaque départ, l'image se pose en se précisant
+    function miseAuPoint() { plateau.classList.remove('est-au-point'); void plateau.offsetWidth; plateau.classList.add('est-au-point'); }
+    // une image du film. Rend vrai s'il faut rester éveillé (ça bouge) ; sinon la scène attend `attente`, ou elle est finie.
+    function etape(t) {
+      const dt = Math.min(64, Math.max(1, t - dernier)) / 1000, debut = q < 0, qAvant = q, but = REPOS[vise];
       dernier = t;
-      while (vise < SEUILS.length && ou >= SEUILS[vise]) vise++;
-      while (vise > 0 && ou < SEUILS[vise - 1] - 0.03) vise--;
-      const but = REPOS[vise];
       const f = !debut && but > q && films.find((x) => !x.refus && q >= x.q0 && q < x.q1);
-      if (f) jouer(f, but, t);
+      if (f) jouer(f, t);
       else {
         arreter();
         if (debut) q = but; else if (q !== but) avancer(but, dt);
@@ -275,16 +274,42 @@
       posAvant = posCam;
       file = debut ? 0 : file + (Math.min(6.5, trajet / 180) - file) * (1 - Math.exp(-dt / 0.05));
       vue.style.filter = file > 0.4 ? `blur(${file.toFixed(1)}px)` : '';
-      const vivant = q !== but || file > 0.4 || Math.abs(vBalance) > 0.004 || Math.abs(viseB - balance) > 0.004;
-      raf = vivant ? requestAnimationFrame(image) : 0;
+      if (q !== but || film) return true;
+      const calme = file <= 0.4 && Math.abs(vBalance) <= 0.004 && Math.abs(viseB - balance) <= 0.004;
+      if (vise === REPOS.length - 1) { fini = calme; return !calme; }   // arrivé : la dernière image reste
+      if (!attente) attente = t + PAUSES[vise];
+      if (t < attente) return !calme;
+      attente = 0;
+      vise++;
+      return true;
     }
-    const demander = () => { if (!raf) { dernier = performance.now(); raf = requestAnimationFrame(image); } };
+    function image(t) {
+      raf = 0;
+      if (!actif) return;
+      const eveille = etape(t);
+      if (fini) { actif = false; return; }          // le film est allé au bout : plus rien ne tourne
+      if (eveille) raf = requestAnimationFrame(image);
+      else reveil = setTimeout(demander, Math.max(0, attente - performance.now()));
+    }
+    const demander = () => { if (actif && !raf) { dernier = performance.now(); raf = requestAnimationFrame(image); } };
+    // le départ : le pendentif seul, le premier titre
+    function repartir() { q = -1; vise = 0; etape(performance.now()); attente = 0; }
+    // à l'écran : il tourne (au pendentif s'il n'a pas commencé). Hors de l'écran (ou onglet caché) : il s'arrête, et un film
+    // en cours reprendra son plan au début. Une fois fini, il ne repart jamais.
+    function reprendre() { if (actif || fini) return; actif = true; attente = 0; if (q <= 0 && vise === 0) miseAuPoint(); demander(); }
+    function pause() {
+      if (fini) return;
+      actif = false;
+      cancelAnimationFrame(raf); raf = 0;
+      clearTimeout(reveil);
+      if (film) { q = film.q0; arreter(); }
+      attente = 0;
+    }
 
     scene.classList.add('est-animee');
     tailler();
-    window.addEventListener('scroll', demander, { passive: true });
-    window.addEventListener('resize', () => { if (tailler()) q = -1; demander(); });
-    demander();
+    window.addEventListener('resize', () => { if (!tailler()) return; q = -1; if (actif) demander(); else if (fini) etape(performance.now()); else repartir(); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else if (vu >= 0.35) reprendre(); });
     for (const f of films) f.el.src = f.el.dataset.src;   // (sans cette scène animée, les films ne sont jamais demandés)
     maillons.src = scene.dataset.maillons;
     beliere.src = scene.dataset.beliere;
@@ -293,6 +318,14 @@
       ombre = ombrer(maillons, MOTIF, HAUT, MARGE, 55, 'rgb(96, 62, 34)', 1 / 3);
       charge = true; q = -1; demander();
     }).catch(() => {});
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((es) => {
+        vu = es[es.length - 1].intersectionRatio;
+        if (document.hidden) return;
+        if (vu >= 0.35) reprendre();
+        else if (vu < 0.1) { pause(); if (vu === 0 && !fini) repartir(); }   // sorti de l'écran : le départ est déjà là au retour
+      }, { threshold: [0, 0.1, 0.35] }).observe(scene);
+    } else { vu = 1; reprendre(); }
   }
 
   document.querySelectorAll('[data-scene]').forEach(init);

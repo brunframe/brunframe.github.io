@@ -1,7 +1,8 @@
 /* Le collier en scène (sections/collier-en-scene.liquid). Un cadre : le titre du moment, le plateau (les plans du
    bijou, au format 3:4), puis la signature et le lien. Sans script ni mouvement : la dernière image, le collier porté.
-   Avec le script (classe est-animee) : la section devient une longue piste, le cadre tient l'écran, et le défilement
-   déclenche les plans du film (assets/collier-en-scene.js). Fond du plateau : le blanc chaud des plans du propriétaire. */
+   Avec le script (classe est-animee) : le film tourne tout seul, en boucle, tant que la scène est à l'écran
+   (assets/collier-en-scene.js) ; la section garde sa hauteur d'un écran, rien n'est épinglé : on la passe en défilant.
+   Fond du plateau : le blanc chaud des plans du propriétaire. */
 .scene { position: relative; background: var(--bg); color: var(--text); }
 .scene__cadre {
   display: grid;
@@ -30,10 +31,11 @@
   background: #F6EDE6;
 }
 /* la vue : tout ce que la caméra regarde. Animations permises, elle respire à peine (une dérive lente, comme une caméra
-   tenue à la main), et à l'arrivée sur la page la mise au point se fait pendant que l'image se pose. */
+   tenue à la main), et à chaque départ du film la mise au point se fait pendant que l'image se pose (classe est-au-point,
+   posée par le script). */
 .scene__vue { position: absolute; inset: 0; }
 html.anim .scene__vue { transform-origin: 50% 45%; animation: scene-souffle 17s ease-in-out infinite alternate; will-change: transform; }
-html.anim .scene__plateau { animation: scene-arrivee 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+html.anim .scene__plateau.est-au-point { animation: scene-arrivee 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes scene-souffle {
   from { transform: scale(1.022) translate(-0.3%, 0.22%) rotate(-0.1deg); }
   50% { transform: scale(1.03) translate(0.12%, -0.2%) rotate(0.04deg); }
@@ -75,9 +77,7 @@ html.anim .scene__plateau::after { content: ""; position: absolute; inset: 0; po
 html.anim .scene__plan--porte, html.anim .scene__titre--dernier, html.anim .scene__pied { opacity: 0; }
 html.anim .scene [data-pendentif], html.anim .scene__titre:first-child { opacity: 1; }
 
-/* avec le script : la piste et la scène qui tient l'écran */
-.scene.est-animee { height: 380vh; height: 380svh; }
-.scene.est-animee .scene__cadre { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
+/* avec le script : le film tourne seul ; la section n'est ni plus haute ni épinglée */
 .scene.est-animee .scene__titre, .scene.est-animee .scene__plan, .scene.est-animee .scene__pied { will-change: opacity, transform; }
 
 @media (min-width: 700px) {
