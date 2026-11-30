@@ -153,6 +153,13 @@
 
     const start = () => ('requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 300));
     if (reducedMotion) setToggle();
+    else if (!video.closest('[data-hero]')) {
+      // vidéo plus bas dans la page (29/11 : le manège ouvre l'accueil) : chargée à l'approche, lue seulement à l'écran
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) { if (!loaded) load(); else if (!userPaused && !document.hidden) video.play().catch(() => {}); }
+        else if (loaded) video.pause();
+      }, { rootMargin: '300px 0px' }).observe(video);
+    }
     else if (document.readyState === 'complete') start();
     else window.addEventListener('load', start, { once: true });
 

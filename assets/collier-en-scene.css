@@ -1,0 +1,92 @@
+/* Le collier en scène (sections/collier-en-scene.liquid). Un cadre : le titre du moment, le plateau (les plans du
+   bijou, au format 3:4), puis la signature et le lien. Sans script ni mouvement : la dernière image, le collier porté.
+   Avec le script (classe est-animee) : la section devient une longue piste, le cadre tient l'écran, et le défilement
+   déclenche les plans du film (assets/collier-en-scene.js). Fond du plateau : le blanc chaud des plans du propriétaire. */
+.scene { position: relative; background: var(--bg); color: var(--text); }
+.scene__cadre {
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 18px) 0 calc(18px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  text-align: center;
+}
+
+/* les titres : capitales fines, l'un à la place de l'autre */
+.scene__titres { display: grid; margin: 0 var(--gutter) 18px; font-family: var(--font-display); font-weight: 300; font-size: clamp(22px, 6vw, 40px); line-height: 1.05; letter-spacing: .14em; text-transform: uppercase; }
+.scene__titre { grid-area: 1 / 1; opacity: 0; }
+.scene__titre--dernier { opacity: 1; }
+
+/* le plateau : toute la largeur du téléphone, jamais plus haut que ce que l'écran laisse entre le titre et le lien */
+.scene__plateau {
+  position: relative;
+  width: min(100vw, calc((100vh - var(--header-h) - 230px) * 0.75));
+  width: min(100vw, calc((100svh - var(--header-h) - 230px) * 0.75));
+  aspect-ratio: 1086 / 1448;
+  overflow: hidden;
+  background: #F6EDE6;
+}
+/* la vue : tout ce que la caméra regarde. Animations permises, elle respire à peine (une dérive lente, comme une caméra
+   tenue à la main), et à l'arrivée sur la page la mise au point se fait pendant que l'image se pose. */
+.scene__vue { position: absolute; inset: 0; }
+html.anim .scene__vue { transform-origin: 50% 45%; animation: scene-souffle 17s ease-in-out infinite alternate; will-change: transform; }
+html.anim .scene__plateau { animation: scene-arrivee 1.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes scene-souffle {
+  from { transform: scale(1.022) translate(-0.3%, 0.22%) rotate(-0.1deg); }
+  50% { transform: scale(1.03) translate(0.12%, -0.2%) rotate(0.04deg); }
+  to { transform: scale(1.036) translate(0.32%, 0.1%) rotate(0.11deg); }
+}
+@keyframes scene-arrivee { from { filter: blur(14px); transform: scale(1.07); } to { filter: none; transform: none; } }
+/* le grain de la pellicule et le vignettage de l'objectif, à peine : la scène a l'air filmée, pas affichée */
+html.anim .scene__grain { position: absolute; inset: -40%; pointer-events: none; opacity: 0.5; mix-blend-mode: soft-light; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 .6 .6 0 -.4 .6 .6 .6 0 -.4 .6 .6 .6 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 220px 220px; animation: scene-grain 0.8s steps(1) infinite; }
+html.anim .scene__plateau::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, transparent 58%, rgba(70, 40, 22, 0.07) 100%); }
+@keyframes scene-grain { 0% { transform: none; } 17% { transform: translate(-6%, 4%); } 33% { transform: translate(5%, -7%); } 50% { transform: translate(-3%, -5%); } 67% { transform: translate(7%, 6%); } 83% { transform: translate(-7%, 2%); } }
+.scene__plan, .scene__chaine { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.scene__plan { opacity: 0; object-fit: cover; }
+/* les deux films (l'accord, la chute) : posés sur les plans fixes, au même cadre. Ils ne se montrent que le temps de
+   jouer, en fondu (leur première et leur dernière image sont les plans qu'ils recouvrent). */
+.scene__film { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity 0.25s linear; }
+.scene__film.est-joue { opacity: 1; }
+/* la photo portée, à son cadre final : du bas du visage au haut du buste (échelle 1,4 ; le pendentif en bas, au centre).
+   Son haut se fond dans le plateau : quand la caméra descend vers elle, on ne voit pas le bord de la photo arriver. */
+.scene__plan--porte {
+  opacity: 1;
+  transform: translate(-34.03%, -40.03%) scale(1.4);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%);
+  mask-image: linear-gradient(to bottom, transparent, #000 14%);
+}
+/* le bord des plans sur fond clair se fond dans le plateau : ils peuvent glisser et rapetisser sans montrer leur cadre */
+.scene__plan--bord {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+
+.scene__pied { display: grid; justify-items: center; gap: 2px; min-height: 96px; padding: 18px var(--gutter) 0; }
+.scene__marque { margin: 0; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; }
+.scene__lien { font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--grey); }
+
+/* dès que les animations sont permises (html.anim, posé avant le premier affichage), la scène montre son départ, le
+   pendentif et le premier titre : la dernière image n'apparaît jamais avant l'heure. Le script prend la suite. */
+html.anim .scene__plan--porte, html.anim .scene__titre--dernier, html.anim .scene__pied { opacity: 0; }
+html.anim .scene [data-pendentif], html.anim .scene__titre:first-child { opacity: 1; }
+
+/* avec le script : la piste et la scène qui tient l'écran */
+.scene.est-animee { height: 380vh; height: 380svh; }
+.scene.est-animee .scene__cadre { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
+.scene.est-animee .scene__titre, .scene.est-animee .scene__plan, .scene.est-animee .scene__pied { will-change: opacity, transform; }
+
+@media (min-width: 700px) {
+  .scene__titres { margin-bottom: 24px; }
+}
+/* écran bas (Safari de l'iPhone avec ses barres) : on serre les marges pour que le bijou reste grand */
+@media (max-height: 720px) {
+  .scene__cadre { padding-top: calc(var(--header-h) + 10px); padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .scene__titres { margin-bottom: 12px; font-size: clamp(20px, 5.4vw, 30px); }
+  .scene__plateau { width: min(100vw, calc((100vh - var(--header-h) - 130px) * 0.75)); width: min(100vw, calc((100svh - var(--header-h) - 130px) * 0.75)); }
+  .scene__pied { min-height: 72px; padding-top: 10px; }
+}

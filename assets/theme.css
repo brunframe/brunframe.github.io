@@ -301,10 +301,11 @@ hr, .rule { border: 0; height: 1px; background: var(--line); margin: 0; }
 .header__count { font-variant-numeric: tabular-nums; min-width: 1ch; color: var(--grey); }
 .header__count:empty { display: none; }
 
-.header--home.is-over-hero { background: transparent; color: #F2EFEA; }
-.header--home.is-over-hero::after { opacity: 0; }
-.header--home.is-over-hero .header__logo { opacity: 0; pointer-events: none; }
-.header--home.is-over-hero .header__count { color: inherit; }
+/* en-tête transparent seulement si la vidéo est en tête de l'accueil (29/11 : le manège l'a remplacée, la vidéo est plus bas) */
+body:has([data-hero]) .header--home.is-over-hero { background: transparent; color: #F2EFEA; }
+body:has([data-hero]) .header--home.is-over-hero::after { opacity: 0; }
+body:has([data-hero]) .header--home.is-over-hero .header__logo { opacity: 0; pointer-events: none; }
+body:has([data-hero]) .header--home.is-over-hero .header__count { color: inherit; }
 body:has(.hero--sans-media) .header--home.is-over-hero,
 body:not(:has(.hero__poster)):not(:has(.hero__video.is-playing)) .header--home.is-over-hero { color: var(--text); }
 
@@ -355,7 +356,7 @@ body:not(:has(.hero__poster)):not(:has(.hero__video.is-playing)) .header--home.i
 .template-index .main { padding-top: 0; }
 
 /* Accueil : la vidéo reste fixée derrière, le reste de la page glisse par-dessus (rideau ivoire). */
-.template-index .section-hero { position: sticky; top: 0; z-index: 0; }
+.template-index .section-hero:has([data-hero]) { position: sticky; top: 0; z-index: 0; }
 .template-index .main > .shopify-section:not(.section-hero),
 .footer { position: relative; z-index: 1; background: var(--bg); }
 .hero.is-covered { visibility: hidden; }
@@ -771,6 +772,17 @@ body:not(:has(.hero__poster)):not(:has(.hero__video.is-playing)) .header--home.i
 .signature { padding: 0 var(--gutter) var(--space-section); text-align: center; }
 .signature__texte { font-size: clamp(40px, 7vw, 104px); max-width: 14ch; margin: 0 auto; }
 .signature__lien { display: inline-block; margin-top: 28px; min-height: 44px; }
+/* sur l'accueil : un écran entier, calme, pour la parole de la marque */
+.signature--ecran { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding-top: var(--space-section); }
+.signature--ecran .signature__texte { max-width: 18ch; text-wrap: balance; }   /* lignes équilibrées : pas de mot seul sur la dernière */
+.signature__hebreu { display: flex; justify-content: center; margin-bottom: clamp(36px, 7vw, 72px); }
+.signature__hebreu svg { width: min(62vw, 380px); height: auto; }
+.signature__auteur { margin-top: 24px; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: var(--grey); }
+/* sur la fiche : le sens du symbole de la pièce (mot, nom, filet or, une phrase) */
+.signature--sens .signature__auteur { margin: 0 0 22px; }
+.signature__sens { max-width: 36ch; margin: 26px auto 0; font-weight: 300; font-size: 16px; line-height: 1.55; color: var(--grey); text-wrap: balance; }
+.signature__sens::before { content: ''; display: block; width: 40px; height: 1px; margin: 0 auto 26px; background: var(--or); }
+@media (min-width: 1000px) { .signature__sens { font-size: 18px; } }
 /* vide le temps du chargement : sans place, mais toujours observable (display: none empêchait son chargement) */
 .reco:empty { padding: 0; min-height: 1px; }
 
