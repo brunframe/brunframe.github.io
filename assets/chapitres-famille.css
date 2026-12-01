@@ -1,0 +1,103 @@
+/* Catalogue de l'accueil en chapitres (sections/catalogue.liquid, présentation « Chapitres » ; snippets/chapitre-famille.liquid).
+   Une famille par écran : numéro et filet d'or, titre très grand, une phrase, la photo (les pièces se relaient), un lien.
+   Fond blanc, l'or seulement en filet et en numéro. Sans script ou en mouvement réduit : tout est là, fixe, première pièce.
+   Avec html.anim et le script (classe .est-vue posée à l'entrée) : rideau de la photo, titre qui monte, filet qui se tire. */
+.catalogue--chapitres { background: var(--bg); color: var(--text); }
+.familles__tete { padding: clamp(72px, 12vw, 160px) var(--gutter) 8px; }
+.familles__titre { margin: 0; font-size: clamp(40px, 11vw, 112px); }
+
+.famille {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 24px) 0 40px;
+  box-sizing: border-box;
+}
+.famille__tete { padding: 0 var(--gutter); }
+.famille__num { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; font: 400 11px/1 var(--font-text); letter-spacing: .24em; color: var(--or); }
+.famille__num::after { content: ""; flex: 0 0 56px; height: 1px; background: var(--or); transform-origin: 0 50%; }
+.famille__hebreu { order: 2; font-family: var(--font-hebrew); font-size: 17px; letter-spacing: 0; color: var(--grey); }
+.famille__titre { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(60px, 18vw, 168px); line-height: .92; letter-spacing: -0.02em; }
+.famille__masque { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.famille__masque > span { display: block; }
+.famille__phrase { margin: 14px 0 0; max-width: 32ch; font-size: 15px; line-height: 1.45; color: var(--grey); }
+
+/* la scène : les pièces empilées, une seule à la fois. Photo sur fond blanc, la pièce agrandie (les photos ont de la marge). */
+.famille__scene { position: relative; margin-top: 10px; height: min(118vw, 62vh); height: min(118vw, 62svh); overflow: hidden; touch-action: pan-y; }
+.famille__piece { position: absolute; inset: 0; margin: 0; display: block; color: inherit; text-decoration: none; opacity: 0; pointer-events: none; }
+.famille__piece.est-active { opacity: 1; pointer-events: auto; }
+.famille { --z: 1.12; }
+/* cadrage « détail » (colliers, Petek, Mezouza) : la caméra s'approche du pendentif, la chaîne file vers le haut */
+.famille--detail { --z: 1.85; }
+.famille__cadre { position: absolute; left: 0; right: 0; top: 0; bottom: 40px; overflow: hidden; }
+.famille__img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--z)); transform-origin: 50% 55%; }
+.famille--detail .famille__img { transform-origin: 50% 90%; }
+.famille__legende { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.famille__nom { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--font-display); font-weight: 500; font-size: 19px; }
+.famille__prix { flex: none; font-size: 13px; color: var(--grey); }
+/* le temps du relais : un filet d'or qui se remplit sous la photo */
+.famille__temps { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 0; height: 1px; background: var(--line); }
+.famille__temps::after { content: ""; position: absolute; inset: 0; background: var(--or); transform: scaleX(0); transform-origin: 0 50%; }
+.famille__lien { justify-self: start; margin: 18px var(--gutter) 0; }
+.familles__tout { margin: 0; padding: 24px var(--gutter) clamp(72px, 10vw, 140px); }
+
+/* ---------- le mouvement (html.anim : posé avant l'affichage si l'appareil accepte les animations) ---------- */
+html.anim .famille[data-pret] .famille__num::after { transform: scaleX(0); transition: transform 1.2s var(--ease) .15s; }
+html.anim .famille[data-pret] .famille__masque > span { transform: translateY(105%); transition: transform 1.1s var(--ease) .1s; }
+html.anim .famille[data-pret] .famille__phrase,
+html.anim .famille[data-pret] .famille__lien,
+html.anim .famille[data-pret] .famille__hebreu { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease) .45s, transform .9s var(--ease) .45s; }
+html.anim .famille[data-pret] .famille__scene { clip-path: inset(14% 6% 0 6%); transition: clip-path 1.3s var(--ease) .2s; }
+html.anim .famille[data-pret] .famille__piece.est-active .famille__img { transform: scale(calc(var(--z) * 1.16)); transition: transform 1.8s var(--ease) .2s; }
+html.anim .famille.est-vue .famille__num::after { transform: none; }
+html.anim .famille.est-vue .famille__masque > span { transform: none; }
+html.anim .famille.est-vue .famille__phrase,
+html.anim .famille.est-vue .famille__lien,
+html.anim .famille.est-vue .famille__hebreu { opacity: 1; transform: none; }
+html.anim .famille.est-vue .famille__scene { clip-path: inset(0 0 0 0); }
+html.anim .famille.est-vue .famille__piece.est-active .famille__img { transform: scale(var(--z)); }
+
+/* le relais : la pièce qui part grandit et s'efface, la suivante se pose ; son nom monte */
+html.anim .famille[data-pret] .famille__piece { transition: opacity .9s var(--ease); }
+html.anim .famille[data-pret] .famille__piece .famille__img { transition: transform 1.6s var(--ease); }
+html.anim .famille[data-pret] .famille__piece.est-sortie { opacity: 0; }
+html.anim .famille[data-pret] .famille__piece.est-sortie .famille__img { transform: scale(calc(var(--z) * 1.1)); }
+html.anim .famille[data-pret] .famille__piece.est-entree .famille__img { transform: scale(calc(var(--z) * .94)) translateY(2%); transition: none; }
+/* pendant qu'elle est à l'écran, la pièce s'approche à peine (le temps du relais) : l'image vit */
+html.anim .famille.est-vue.est-relais .famille__piece.est-active .famille__img { transform: scale(calc(var(--z) * 1.06)); transition: transform var(--relais, 3.4s) linear; }
+html.anim .famille[data-pret] .famille__legende > * { transition: transform .9s var(--ease) .25s, opacity .9s var(--ease) .25s; }
+html.anim .famille[data-pret] .famille__piece:not(.est-active) .famille__legende > * { opacity: 0; transform: translateY(10px); transition-delay: 0s; }
+html.anim .famille.est-relais .famille__temps::after { transform: scaleX(1); transition: transform var(--relais, 3.4s) linear; }
+
+/* les personnalités (sections/personnalites.liquid, « Un portrait à la fois ») : photos verticales, pleines, sans légende
+   par défaut ; le titre de la section prend la place du titre de famille, un peu moins grand */
+.famille__titre--moyen { font-size: clamp(44px, 12vw, 120px); line-height: 1; }
+.famille--portraits .famille__scene { height: min(150vw, 70vh); height: min(150vw, 70svh); margin-top: 22px; }
+.famille--portraits .famille__cadre { bottom: 18px; left: var(--gutter); right: var(--gutter); }
+.famille--portraits .famille__img { object-fit: cover; object-position: 50% 22%; transform: none; }
+.famille--portraits { --z: 1; }
+.personnalites--relais { padding-bottom: clamp(40px, 8vw, 120px); }
+
+/* ordinateur : la photo d'un côté, le texte de l'autre, en alternance */
+@media (min-width: 990px) {
+  .famille { grid-template-columns: 5fr 7fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 4vw; align-items: center; padding: calc(var(--header-h) + 40px) 5vw 64px; }
+  .famille__tete { grid-column: 1; grid-row: 2; padding: 0; }
+  .famille__scene { grid-column: 2; grid-row: 1 / 5; height: min(78vh, 52vw); margin: 0; }
+  .famille__lien { grid-column: 1; grid-row: 3; align-self: start; margin: 22px 0 0; }
+  .famille--droite { grid-template-columns: 7fr 5fr; }
+  .famille--droite .famille__tete, .famille--droite .famille__lien { grid-column: 2; }
+  .famille--droite .famille__scene { grid-column: 1; }
+  .famille__titre { font-size: clamp(88px, 9vw, 168px); }
+  .famille__titre--moyen { font-size: clamp(56px, 5.6vw, 104px); }
+  .famille--portraits .famille__scene { height: min(82vh, 60vw); width: auto; aspect-ratio: 9 / 13; justify-self: center; }
+  .famille--portraits .famille__cadre { left: 0; right: 0; }
+  .famille__phrase { font-size: 17px; }
+  .familles__tete, .familles__tout { padding-left: 5vw; padding-right: 5vw; }
+}
+@media (max-height: 700px) and (max-width: 989px) {
+  .famille__titre { font-size: clamp(48px, 14vw, 120px); }
+  .famille__scene { height: min(100vw, 52svh); }
+}

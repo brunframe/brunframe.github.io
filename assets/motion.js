@@ -62,7 +62,7 @@
 
   /* ---------- Histoire : la scène reste épinglée, une étape à la fois ---------- */
   function histoire() {
-    const section = $('.histoire');
+    const section = $('.histoire[data-epingle]');          // épinglée seulement si le réglage le demande (1er décembre : décoché)
     const piste = section && $('[data-histoire-piste]', section);
     const scene = piste && $('.histoire__steps', piste);
     const etapes = scene ? $$('.histoire__step', scene) : [];
