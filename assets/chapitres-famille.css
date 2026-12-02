@@ -29,12 +29,14 @@
 .famille__scene { position: relative; margin-top: 10px; height: min(118vw, 62vh); height: min(118vw, 62svh); overflow: hidden; touch-action: pan-y; }
 .famille__piece { position: absolute; inset: 0; margin: 0; display: block; color: inherit; text-decoration: none; opacity: 0; pointer-events: none; }
 .famille__piece.est-active { opacity: 1; pointer-events: auto; }
-.famille { --z: 1.12; }
+/* 2 décembre : les photos sont celles de la boutique, pleines (croco et plaque), plus des détourages : la photo remplit
+   le cadre, sans zoom ; « détail » vise le bas de la photo (pendentif, pochette) au lieu d'agrandir. */
+.famille { --z: 1; }
 /* cadrage « détail » (colliers, Petek, Mezouza) : la caméra s'approche du pendentif, la chaîne file vers le haut */
-.famille--detail { --z: 1.85; }
+.famille--detail { --z: 1; }
 .famille__cadre { position: absolute; left: 0; right: 0; top: 0; bottom: 40px; overflow: hidden; }
-.famille__img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--z)); transform-origin: 50% 55%; }
-.famille--detail .famille__img { transform-origin: 50% 90%; }
+.famille__img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--z)); transform-origin: 50% 55%; }
+.famille--detail .famille__img { object-position: 50% 100%; transform-origin: 50% 100%; }
 .famille__legende { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 10px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .famille__nom { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--font-display); font-weight: 500; font-size: 19px; }
 .famille__prix { flex: none; font-size: 13px; color: var(--grey); }
