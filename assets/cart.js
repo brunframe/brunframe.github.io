@@ -126,7 +126,7 @@
 
   /* ---------- État ---------- */
   let mode = null;
-  let state = { mode: null, items: [], count: 0, total: 0, subtotal: 0, currency: config.currency || 'EUR', discounts: [] };
+  let state = { mode: null, items: [], count: 0, total: 0, subtotal: 0, currency: config.currency || 'EUR', discounts: [], note: '' };
   let resolveReady;
   const ready = new Promise((resolve) => { resolveReady = resolve; });
 
@@ -158,7 +158,8 @@
       total: cart.total_price || 0,
       subtotal: cart.items_subtotal_price !== undefined ? cart.items_subtotal_price : cart.total_price || 0,
       currency: cart.currency || config.currency || 'EUR',
-      discounts: (cart.cart_level_discount_applications || []).map((d) => ({ title: d.title, amount: d.total_allocated_amount }))
+      discounts: (cart.cart_level_discount_applications || []).map((d) => ({ title: d.title, amount: d.total_allocated_amount })),
+      note: cart.note || ''
     };
   }
 
@@ -205,6 +206,9 @@
       demoMemory = null;
     } catch (e) { demoMemory = items.map((it) => Object.assign({}, it)); }
   }
+  // le mot pour le cadeau, en démo : à part, pour ne pas toucher au format des lignes
+  const NOTE_KEY = 'bg-cart-note-demo';
+  function demoNote() { try { return window.localStorage.getItem(NOTE_KEY) || ''; } catch (e) { return ''; } }
   function fromDemo(items) {
     const lines = items.map((it) => Object.assign({}, it, {
       key: String(it.variantId),
@@ -219,7 +223,8 @@
       total,
       subtotal: total,
       currency: config.currency || 'EUR',
-      discounts: []
+      discounts: [],
+      note: demoNote()
     };
   }
 
@@ -262,9 +267,13 @@
   function footHtml(root) {
     const d = root.dataset;
     const discounts = state.discounts.map((x) => `<div class="drawer__total drawer__total--discount"><span>${escapeHtml(x.title)}</span><span>−${money(x.amount, state.currency)}</span></div>`).join('');
+    // le mot pour le cadeau (snippets/mot-cadeau.liquid, même gabarit) : dans le formulaire du paiement, il part avec lui
+    const note = d.labelNote
+      ? `<details class="mot-cadeau"${state.note ? ' open' : ''}><summary class="link-btn mot-cadeau__titre">${escapeHtml(d.labelNote)}</summary><textarea class="mot-cadeau__champ" name="note" rows="3" maxlength="300" aria-label="${escapeHtml(d.labelNote)}" data-cart-note>${escapeHtml(state.note)}</textarea></details>`
+      : '';
     const checkout = mode === 'demo'
-      ? `<button type="button" class="btn btn--primary btn--block" disabled data-checkout-demo>${escapeHtml(text('checkoutDemo'))}</button>`
-      : `<form action="${escapeHtml(routes.cart || '/cart')}" method="post" class="drawer__checkout"><button type="submit" name="checkout" class="btn btn--primary btn--block">${escapeHtml(d.labelCheckout || '')}</button></form>`;
+      ? `${note}<button type="button" class="btn btn--primary btn--block" disabled data-checkout-demo>${escapeHtml(text('checkoutDemo'))}</button>`
+      : `<form action="${escapeHtml(routes.cart || '/cart')}" method="post" class="drawer__checkout">${note}<button type="submit" name="checkout" class="btn btn--primary btn--block">${escapeHtml(d.labelCheckout || '')}</button></form>`;
     const view = d.labelViewCart && d.urlViewCart
       ? `<p class="drawer__view"><a class="link-btn" href="${escapeHtml(d.urlViewCart)}">${escapeHtml(d.labelViewCart)}</a></p>`
       : '';
@@ -652,6 +661,26 @@
       button.removeAttribute('aria-busy');
     }
   }
+
+  /* ---------- Le mot pour le cadeau : la note du panier (cart.note), qui part avec la commande ---------- */
+  // Pendant la frappe : gardé dans l'état (un nouveau rendu du pied ne l'efface pas) et recopié dans l'autre champ
+  // (tiroir, page panier). En quittant le champ : enregistré (Shopify : /cart/update.js ; démo : localStorage).
+  document.addEventListener('input', (e) => {
+    const champ = e.target.closest && e.target.closest('[data-cart-note]');
+    if (!champ) return;
+    state.note = champ.value;
+    $$('[data-cart-note]').forEach((x) => { if (x !== champ) x.value = champ.value; });
+  });
+  document.addEventListener('change', (e) => {
+    const champ = e.target.closest && e.target.closest('[data-cart-note]');
+    if (!champ) return;
+    const note = champ.value;
+    if (mode === 'shopify') {
+      serial(() => shopifyRequest(`${routes.cartUpdate || '/cart/update'}.js`, { note })).catch((err) => showCartError(err.message));
+    } else {
+      try { window.localStorage.setItem(NOTE_KEY, note); } catch (err) { /* navigation privée : le mot reste pour cette visite */ }
+    }
+  });
 
   /* ---------- API ---------- */
   // 8 novembre : les changements passent un par un, dans l'ordre des appuis (jamais deux requêtes croisées

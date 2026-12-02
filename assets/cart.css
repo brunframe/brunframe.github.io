@@ -35,3 +35,11 @@
 @media (min-width: 768px) {
   .cart-page__suggest .suggest-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* Le mot pour le cadeau (snippets/mot-cadeau.liquid, cart.js) : un lien qui ouvre un champ ; le trait des champs du thème */
+.mot-cadeau { margin: 0 0 12px; }
+.mot-cadeau__titre { list-style: none; cursor: pointer; font-size: 13px; }
+.mot-cadeau__titre::-webkit-details-marker { display: none; }
+.mot-cadeau[open] .mot-cadeau__titre { text-decoration-color: var(--or); }
+.mot-cadeau__champ { display: block; width: 100%; min-height: 72px; margin: 4px 0 0; padding: 10px 0; box-sizing: border-box; font: inherit; font-size: 16px; line-height: 1.45; color: var(--text); border: 0; border-bottom: 1px solid var(--text); border-radius: 0; background: transparent; resize: vertical; -webkit-appearance: none; appearance: none; }
+.mot-cadeau__champ:focus-visible { outline: none; border-bottom-color: var(--or); }

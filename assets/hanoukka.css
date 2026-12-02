@@ -1,0 +1,119 @@
+/* Hanoukka : huit soirs, huit cadeaux (sections/hanoukka.liquid, assets/hanoukka.js) — 2 décembre 2026.
+   Fond blanc. L'or seulement en filets, en petites capitales et pour les lumières allumées (un état actif) : jamais en aplat.
+   La hanoukkia : huit branches de 44 px au moins (zones à toucher) et le chamach, plus haut, au milieu ; dir="rtl".
+   Avec html.anim et le script (.est-vue posée à l'entrée) : la photo s'ouvre, le titre monte, la hanoukkia se dessine,
+   le chamach puis le premier soir s'allument ; ensuite chaque soir ajoute une lumière. */
+.hanoukka {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--header-h) + 20px) 0 32px;
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--text);
+}
+.hanoukka__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.hanoukka__tete { padding: 0 var(--gutter); }
+.hanoukka__surtitre { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; font: 400 11px/1.4 var(--font-text); letter-spacing: .24em; text-transform: uppercase; color: var(--or); }
+.hanoukka__surtitre::after { content: ""; flex: 0 0 40px; height: 1px; background: var(--or); transform-origin: 0 50%; }
+.hanoukka__titre { margin: 0; font-family: var(--font-display); font-weight: 300; font-size: clamp(44px, 12.4vw, 132px); line-height: 1; letter-spacing: -0.01em; }
+.hanoukka__masque { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.hanoukka__masque > span { display: block; }
+.hanoukka__phrase { margin: 12px 0 0; max-width: 32ch; font-size: 15px; line-height: 1.45; color: var(--grey); }
+
+/* la photo du soir : les cadeaux empilés, un seul à la fois, sur fond blanc */
+.hanoukka__scene { position: relative; margin-top: 6px; height: min(100vw, 42vh); height: min(100vw, 42svh); overflow: hidden; touch-action: pan-y; }
+.hanoukka__piece { position: absolute; inset: 0; display: block; color: inherit; text-decoration: none; opacity: 0; pointer-events: none; --z: 1.1; }
+.hanoukka__piece.est-active { opacity: 1; pointer-events: auto; }
+.hanoukka__piece--detail { --z: 1.8; }
+.hanoukka__cadre { position: absolute; left: 0; right: 0; top: 0; bottom: 52px; overflow: hidden; }
+.hanoukka__img { display: block; width: 100%; height: 100%; object-fit: contain; transform: scale(var(--z)); transform-origin: 50% 55%; }
+.hanoukka__piece--detail .hanoukka__img { transform-origin: 50% 90%; }
+.hanoukka__legende { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 4px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 16px; row-gap: 6px; }
+.hanoukka__soir { grid-column: 1 / -1; font: 400 11px/1 var(--font-text); letter-spacing: .24em; text-transform: uppercase; color: var(--or); }
+.hanoukka__nom { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--font-display); font-weight: 500; font-size: 20px; line-height: 1.1; }
+.hanoukka__prix { font-size: 13px; color: var(--grey); }
+
+/* la hanoukkia : une colonne étroite pour le chamach, huit colonnes de 44 px au moins pour les soirs */
+.hanoukka__menora { --chamach: clamp(8px, calc(100vw - 352px), 18px); position: relative; display: grid; grid-template-columns: repeat(4, minmax(44px, 1fr)) var(--chamach) repeat(4, minmax(44px, 1fr)); align-items: end; width: 100%; max-width: 440px; margin: 14px auto 0; }
+/* le pied : d'un centre de branche à l'autre (une branche = un huitième de la largeur sans le chamach) */
+.hanoukka__menora::after { content: ""; position: absolute; left: calc((100% - var(--chamach)) / 16); right: calc((100% - var(--chamach)) / 16); bottom: 0; height: 1px; background: var(--or); transform-origin: 50% 50%; }
+.hanoukka__branche, .hanoukka__chamach { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 72px; margin: 0; padding: 0; border: 0; background: none; color: var(--or); font: inherit; }
+.hanoukka__branche { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.hanoukka__branche:disabled, span.hanoukka__branche { cursor: default; }
+.hanoukka__branche:focus-visible { outline: 1px solid var(--or); outline-offset: -2px; }
+.hanoukka__filet { display: block; width: 1px; height: 38px; background: var(--line); transform-origin: 50% 100%; transition: background-color .9s var(--ease); }
+.hanoukka__chamach .hanoukka__filet { height: 54px; background: var(--or); }
+.hanoukka__flamme { display: block; flex: none; width: 9px; height: 13px; margin-bottom: 6px; opacity: 0; transform: scale(.35); transform-origin: 50% 100%; transition: opacity .8s var(--ease), transform .8s var(--ease); }
+.hanoukka__branche.est-allumee .hanoukka__filet { background: var(--or); }
+.hanoukka__branche.est-allumee .hanoukka__flamme, .hanoukka__chamach .hanoukka__flamme { opacity: 1; transform: none; }
+/* le soir montré : sa flamme un peu plus haute */
+.hanoukka__branche[aria-pressed="true"] .hanoukka__flamme { transform: scale(1.3); }
+/* à la souris : la branche survolée s'éclaire à moitié, pour dire qu'on peut l'allumer */
+@media (hover: hover) {
+  .hanoukka__branche:not(:disabled):hover .hanoukka__filet { background: var(--or); }
+  .hanoukka__branche:not(:disabled):not(.est-allumee):hover .hanoukka__flamme { opacity: .4; transform: none; }
+  .hanoukka__branche.est-allumee:not(:disabled):hover .hanoukka__flamme { transform: scale(1.3); }
+}
+
+.hanoukka__liens { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin: 8px var(--gutter) 0; }
+.hanoukka__carte { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--grey); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--line); }
+
+/* ---------- le mouvement (html.anim : l'appareil accepte les animations ; [data-pret] : le script est là) ---------- */
+html.anim .hanoukka[data-pret] .hanoukka__surtitre::after { transform: scaleX(0); transition: transform 1.2s var(--ease) .15s; }
+html.anim .hanoukka[data-pret] .hanoukka__masque > span { transform: translateY(105%); transition: transform 1.1s var(--ease) .1s; }
+html.anim .hanoukka[data-pret] .hanoukka__phrase,
+html.anim .hanoukka[data-pret] .hanoukka__liens { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--ease) .45s, transform .9s var(--ease) .45s; }
+html.anim .hanoukka[data-pret] .hanoukka__scene { clip-path: inset(12% 6% 0 6%); transition: clip-path 1.3s var(--ease) .2s; }
+html.anim .hanoukka[data-pret] .hanoukka__menora::after { transform: scaleX(0); transition: transform 1.2s var(--ease) .3s; }
+html.anim .hanoukka[data-pret] .hanoukka__filet { transform: scaleY(0); transition: transform 1s var(--ease), background-color .9s var(--ease); }
+html.anim .hanoukka[data-pret]:not(.est-vue) .hanoukka__flamme { opacity: 0; transform: scale(.35); }
+html.anim .hanoukka.est-vue .hanoukka__surtitre::after,
+html.anim .hanoukka.est-vue .hanoukka__masque > span,
+html.anim .hanoukka.est-vue .hanoukka__phrase,
+html.anim .hanoukka.est-vue .hanoukka__liens,
+html.anim .hanoukka.est-vue .hanoukka__menora::after,
+html.anim .hanoukka.est-vue .hanoukka__filet { opacity: 1; transform: none; }
+html.anim .hanoukka.est-vue .hanoukka__scene { clip-path: inset(0 0 0 0); }
+/* l'entrée seulement : les filets montent du centre vers les bords, puis le chamach s'allume, puis le premier soir */
+html.anim .hanoukka.est-vue:not(.est-prete) .hanoukka__filet { transition-delay: calc(.45s + var(--e, 0) * 70ms); }
+html.anim .hanoukka.est-vue:not(.est-prete) .hanoukka__chamach .hanoukka__flamme { transition-delay: 1.15s; }
+html.anim .hanoukka.est-vue:not(.est-prete) .hanoukka__branche .hanoukka__flamme { transition-delay: 1.7s; }
+
+/* d'un soir à l'autre : le cadeau qui part grandit et s'efface, le suivant se pose ; pendant le soir, l'image respire */
+html.anim .hanoukka[data-pret] .hanoukka__piece { transition: opacity .9s var(--ease); }
+html.anim .hanoukka[data-pret] .hanoukka__piece .hanoukka__img { transition: transform 1.6s var(--ease); }
+html.anim .hanoukka[data-pret] .hanoukka__piece.est-sortie { opacity: 0; }
+html.anim .hanoukka[data-pret] .hanoukka__piece.est-sortie .hanoukka__img { transform: scale(calc(var(--z) * 1.08)); }
+html.anim .hanoukka[data-pret] .hanoukka__piece.est-entree .hanoukka__img { transform: scale(calc(var(--z) * .94)) translateY(2%); transition: none; }
+html.anim .hanoukka.est-lecture .hanoukka__piece.est-active .hanoukka__img { transform: scale(calc(var(--z) * 1.05)); transition: transform var(--soir, 3.2s) linear; }
+html.anim .hanoukka[data-pret] .hanoukka__legende > * { transition: transform .9s var(--ease) .25s, opacity .9s var(--ease) .25s; }
+html.anim .hanoukka[data-pret] .hanoukka__piece:not(.est-active) .hanoukka__legende > * { opacity: 0; transform: translateY(10px); transition-delay: 0s; }
+
+/* ordinateur : le texte et la hanoukkia d'un côté, la photo de l'autre */
+@media (min-width: 990px) {
+  .hanoukka { grid-template-columns: 5fr 7fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: 4vw; padding: calc(var(--header-h) + 40px) 5vw 56px; }
+  .hanoukka__tete { grid-column: 1; grid-row: 2; padding: 0; }
+  .hanoukka__titre { font-size: clamp(72px, 6.4vw, 132px); }
+  .hanoukka__phrase { font-size: 17px; }
+  .hanoukka__menora { --chamach: 32px; grid-column: 1; grid-row: 3; justify-self: start; max-width: 600px; margin: 56px 0 0; }
+  .hanoukka__branche, .hanoukka__chamach { height: 150px; }
+  .hanoukka__filet { height: 86px; }
+  .hanoukka__chamach .hanoukka__filet { height: 122px; }
+  .hanoukka__flamme { width: 15px; height: 22px; margin-bottom: 10px; }
+  .hanoukka__liens { grid-column: 1; grid-row: 4; margin: 28px 0 0; }
+  /* la photo tient entre l'en-tête et le bas de l'écran, légende comprise */
+  .hanoukka__scene { grid-column: 2; grid-row: 1 / 6; height: min(calc(100vh - var(--header-h) - 150px), 52vw); height: min(calc(100svh - var(--header-h) - 150px), 52vw); margin: 0; }
+  /* la légende comme un cartel : centrée sous la pièce, le soir, le nom, le prix */
+  .hanoukka__cadre { bottom: 92px; }
+  .hanoukka__legende { left: 0; right: 0; bottom: 6px; grid-template-columns: auto; justify-content: center; justify-items: center; row-gap: 8px; text-align: center; }
+  .hanoukka__soir { grid-column: auto; }
+  .hanoukka__nom { font-size: 26px; }
+  .hanoukka__prix { font-size: 14px; }
+}
+@media (max-height: 700px) and (max-width: 989px) {
+  .hanoukka__titre { font-size: clamp(40px, 10.5vw, 96px); }
+  .hanoukka__scene { height: min(90vw, 36svh); }
+}
