@@ -393,9 +393,6 @@
     '4.2': function () { return { ui: 'msg', step: '2', z: 1 }; },
     '5': function () { return { ui: 'recap', step: null, z: 1 }; },
     '6.1': function () { return { ui: 'works', step: '0', z: .86 }; },
-    '6.2': function () { return { ui: 'works', step: '1', z: .86 }; },
-    '6.3': function () { return { ui: 'works', step: '2', z: .86 }; },
-    '6.4': function () { return { ui: 'works', step: '3', z: .86 }; },
     '7': function (p, e, b, y) {
       var ligne = y + pin + (svh - pin) * (bureau ? .34 : .4), idx = 0, i;
       for (i = 0; i < tlItems.length; i++) if (tlItems[i].top <= ligne) idx = i;
@@ -421,7 +418,7 @@
     /* Les images des réalisations se chargent deux scènes avant d'être montrées. */
     if (!S.images && cur >= rangImages) {
       S.images = true;
-      $$('.wk-img, .cmp__img').forEach(function (im) { im.loading = 'eager'; });
+      $$('.wk-img').forEach(function (im) { im.loading = 'eager'; });
     }
     if (cur !== S.cur) {
       beats.forEach(function (bb, j) { bb.el.classList.toggle('is-on', j === cur); bb.el.classList.toggle('is-past', j < cur); });
