@@ -1,4 +1,4 @@
-/* BRUNFRAME — site immersif. Aucune dépendance. */
+/* BRRN — site immersif. Aucune dépendance. */
 (function () {
   'use strict';
 
@@ -18,7 +18,7 @@
      Calculateur + message WhatsApp + bouton Copier (tous les modes)
   ------------------------------------------------------------------ */
   var WA = 'https://wa.me/33630835978?text=';
-  var MESSAGE = "Bonjour Andy, j'ai vu BRUNFRAME. J'aimerais la maquette gratuite de ma page d'accueil.";
+  var MESSAGE = "Bonjour Andy, j'ai vu BRRN. J'aimerais la maquette gratuite de ma page d'accueil.";
   var calc = { prix: 25, n: 1, utilise: false, affiche: 1300, raf: 0, minuteur: 0 };
   var inPrix = $('#prix-presta'), inN = $('#clients'), annonce = $('#calc-live');
 
@@ -39,7 +39,7 @@
     el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min) * 100).toFixed(2) + '%');
   }
   function majCalcul(anime) {
-    var total = calc.prix * calc.n * 52, nb = Math.ceil(500 / calc.prix);
+    var total = calc.prix * calc.n * 52, nb = Math.ceil(550 / calc.prix);
     ecrire('price', calc.prix + ' €');
     ecrire('n', String(calc.n));
     ecrire('nb', String(nb));
@@ -63,7 +63,7 @@
     if (anime) {
       w.clearTimeout(calc.minuteur);
       calc.minuteur = w.setTimeout(function () {
-        annonce.textContent = nombre(total, ' ') + ' € par an. Un site à 500 €, c’est ' + nb + ' prestations.';
+        annonce.textContent = nombre(total, ' ') + ' € par an. Un site à 550 €, c’est ' + nb + ' prestations.';
       }, 500);
     }
     majWhatsApp();
@@ -247,7 +247,7 @@
   /* Déroulé de la scène 7. */
   var tl = $('#tl'), tlItems = $$('.tl__i', tl).map(function (el) { return { el: el, top: 0 }; });
   var tlEtat = { idx: -1, k: '' }, tlTop = 0, tlBas = 1;
-  var MAQ = ['Votre message', 'Maquette gratuite', 'Sur votre téléphone', '50 % pour lancer', 'En ligne'];
+  var MAQ = ['Votre message', 'Maquette gratuite', 'Vous validez', 'En ligne', 'Payé'];
   var maqLabel = $('[data-mq-label]', uis.maq);
 
   /* Texte révélé mot par mot. */
@@ -380,7 +380,7 @@
       poser(pinsEl, k < 0 ? 0 : Math.min(5, Math.floor(k / .12) + 1), 'pins');
       poser(fichesEl, k < .2 ? 0 : Math.min(3, Math.floor((k - .2) / .2) + 1), 'fiches');
       rouler(k > .4 ? (k - .4) / 1 * rouleMax * .35 : 0);
-      var debut = 2 / (b.n + 3);
+      var debut = 4 / (b.n + 3);
       return { ui: 'search', step: step, z: step === 'results' ? 1 : .86, rv: debut * c01(e / .6) + (p >= .58 ? (1 - debut) * c01((p - .58) / .16) : 0) };
     },
     '1.2': function (p) { saisir(REQUETE.length); poser(pinsEl, 5, 'pins'); poser(fichesEl, 3, 'fiches'); rouler(rouleMax * (.35 + .65 * c01(p / .7))); return { ui: 'search', step: 'results', z: 1 }; },
@@ -395,6 +395,7 @@
     '6.1': function () { return { ui: 'works', step: '0', z: .86 }; },
     '6.2': function () { return { ui: 'works', step: '1', z: .86 }; },
     '6.3': function () { return { ui: 'works', step: '2', z: .86 }; },
+    '6.4': function () { return { ui: 'works', step: '3', z: .86 }; },
     '7': function (p, e, b, y) {
       var ligne = y + pin + (svh - pin) * (bureau ? .34 : .4), idx = 0, i;
       for (i = 0; i < tlItems.length; i++) if (tlItems[i].top <= ligne) idx = i;
@@ -409,12 +410,14 @@
     }
   };
 
+  gestes['0.2'] = gestes['0'];           // « Pour qui » : le téléphone poursuit son ouverture
+
   function mettreAJour(y, t) {
     var i, b, e, p, cur = 0;
     for (i = 1; i < beats.length; i++) {
       if ((y + svh - beats[i].top) / (svh - pin) >= .35) cur = i; else break;
     }
-    if (cur !== 0) glisser(1);
+    if (cur > 1) glisser(1);             // 0 : premier écran, 1 : « Pour qui », tous deux pendant l'ouverture
     /* Les images des réalisations se chargent deux scènes avant d'être montrées. */
     if (!S.images && cur >= rangImages) {
       S.images = true;
