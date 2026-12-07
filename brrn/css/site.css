@@ -49,12 +49,13 @@ button{font:inherit;color:inherit}
 html[data-head="light"] .head{color:#111111;--hb:#FAFAF7;--hb0:rgba(250,250,247,0)}
 .no-js .head::before{display:none}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
-.brand__mark{width:31px;height:26px;fill:currentColor}
+.brand__mark{width:47px;height:26px;fill:currentColor}
 .brand__word{font:700 22px/1 var(--display);letter-spacing:-.02em}
+@media (max-width:374px){.brand__word{display:none}}
 .head__cta{display:inline-flex;align-items:center;min-height:44px;font:600 13px/16px var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 @media (min-width:900px){
   .head{height:72px;padding-left:max(40px,env(safe-area-inset-left));padding-right:max(40px,env(safe-area-inset-right))}
-  .brand__mark{width:34px;height:29px}
+  .brand__mark{width:54px;height:30px}
   .brand__word{font-size:24px}
   .head__cta{font-size:14px}
 }
@@ -549,7 +550,7 @@ html[data-ui="fiche"] .anno__c{opacity:.55}
 @media (max-width:480px){.btn:not(.btn--ghost){width:100%}}
 .foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;max-width:720px;margin:96px auto 0;padding:24px var(--gr) calc(8px + env(safe-area-inset-bottom)) var(--gl);border-top:1px solid var(--line);font:400 14px/20px var(--text);color:var(--muted)}
 .foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
-.foot__mark{width:29px;height:24px;margin-left:auto;fill:#F4F4F1}
+.foot__mark{width:43px;height:24px;margin-left:auto;fill:#F4F4F1}
 .scene--contact,.live .scene--contact{padding-bottom:24px}
 
 /* ---------- Page mentions légales ---------- */
