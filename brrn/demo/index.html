@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr" data-head="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Essayer la réservation · BRRN</title>
+<meta name="description" content="Réservez comme un client, puis voyez le message que reçoit le commerçant. Projet démo, commerce fictif.">
+<meta name="theme-color" content="#FAFAF7">
+<link rel="canonical" href="https://brunframe.github.io/brrn/demo/">
+<meta property="og:title" content="Essayez la réservation.">
+<meta property="og:description" content="Projet démo, commerce fictif.">
+<meta property="og:image" content="https://brunframe.github.io/brrn/img/og.png">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/site.css?v=20">
+<style>
+[hidden]{display:none!important}
+html[data-head="light"]{background:#FAFAF7}
+body{background:var(--surface);color:var(--ink)}
+.demo{display:flex;flex-direction:column;min-height:calc(100*var(--u));padding-top:calc(84px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.demo__tag{margin-bottom:40px;font:600 14px/20px var(--text)}
+.demo__retour{align-self:flex-start;min-height:44px;margin:32px 0 0;padding:0;border:0;background:none;font:600 15px/20px var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer}
+.demo h1:focus{outline:none}
+.choix{margin-top:32px;border-top:2px solid var(--ink)}
+.choix button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;min-height:72px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font:700 clamp(22px,6vw,28px)/1.15 var(--display);letter-spacing:-.01em;text-align:left;cursor:pointer}
+.choix small{font:400 16px/20px var(--text);letter-spacing:0;color:var(--muted)}
+.choix--heures{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:0}
+.choix--heures button{justify-content:center;min-height:64px;border:0;border-radius:999px;box-shadow:inset 0 0 0 1px var(--ink);font:600 17px/22px var(--text);letter-spacing:0;transition:transform .25s var(--ease)}
+.choix--heures button:active{transform:scale(.97)}
+.saisie{margin-top:32px}
+.saisie input{display:block;width:100%;padding:8px 0 12px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:inherit;font:700 clamp(30px,8.4vw,44px)/1.15 var(--display);letter-spacing:-.02em}
+.saisie input:focus{outline:none;box-shadow:0 2px 0 var(--ink)}
+.saisie .btn{margin-top:32px}
+.recap{margin-top:16px}
+.fil{display:grid;gap:12px;margin-top:32px}
+.bulle{justify-self:start;max-width:min(88%,440px);padding:16px 20px;border-radius:14px 14px 14px 6px;background:var(--raised);box-shadow:inset 0 0 0 1px var(--line);font:400 18px/27px var(--text);overflow-wrap:anywhere}
+.bulle--rep{justify-self:end;border-radius:14px 14px 6px 14px;background:var(--ink);box-shadow:none;color:var(--surface)}
+.fil .note{margin-top:12px}
+.fil .note + .bulle--rep{margin-top:0}
+.fil__rep{justify-self:end}
+.suite{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.suite .btn--ghost{min-height:52px;padding:12px 24px;font-size:16px}
+@media (max-width:480px){.suite .btn{width:100%}}
+@media (min-width:900px){.demo{padding-top:calc(16*var(--u));padding-bottom:80px}}
+</style>
+</head>
+<body class="t-light">
+
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="mark" viewBox="224 281 834 703"><path fill-rule="evenodd" d="M482.5 974.0 C520.1 971.3 559.5 963.3 597.6 950.5 C661.5 929.1 716.1 895.4 767.8 845.5 C828.7 786.8 877.4 712.0 925.3 603.5 C936.7 577.7 982.1 470.5 983.4 466.3 C984.1 464.1 983.9 464.1 973.6 463.8 L963.1 463.5L971.1 454.0 C987.1 435.0 991.8 428.0 1001.0 409.5 C1014.5 382.0 1043.9 319.3 1046.6 312.2 C1049.8 303.8 1049.8 297.1 1046.5 293.6 C1044.3 291.3 1043.4 291.0 1037.0 291.0 C1019.8 291.0 957.6 307.0 925.6 319.7 C901.5 329.2 886.8 338.3 871.1 353.5 C858.6 365.6 850.3 378.3 836.5 406.5 C830.3 419.1 819.6 441.1 812.7 455.3 C794.9 491.7 786.3 504.0 772.0 513.5 C762.8 519.6 755.1 522.6 743.8 524.6 C732.1 526.6 723.3 525.6 707.0 520.5 C672.0 509.5 646.1 505.6 608.0 505.6 C584.3 505.6 570.5 506.6 551.3 509.6 C462.1 523.6 376.6 566.8 313.5 629.6 C250.5 692.3 224.5 759.8 238.0 826.0 C247.3 871.6 277.6 913.1 320.7 939.4 C365.7 966.8 420.0 978.4 482.5 974.0Z M495.5 875.9 C484.7 874.5 471.6 870.4 461.6 865.2 C454.6 861.6 450.7 858.7 444.3 852.3 C437.3 845.3 435.4 842.6 431.1 833.8 C417.0 804.5 418.2 771.4 434.6 738.8 C451.2 705.7 485.3 672.4 528.4 647.1 C585.0 613.8 658.5 593.8 714.0 596.4 C737.5 597.6 759.0 602.0 766.3 607.2 C770.5 610.2 773.0 616.3 773.0 623.6 C773.0 635.9 766.4 654.9 750.9 687.0 C727.8 734.7 705.0 767.1 671.3 800.0 C652.2 818.8 639.9 828.9 622.2 840.4 C578.5 869.0 535.8 880.9 495.5 875.9Z"/></symbol>
+</svg>
+
+<header class="head" style="position:absolute">
+  <a class="brand" href="../" aria-label="BRRN, retour au site">
+    <svg class="brand__mark" aria-hidden="true"><use href="#mark"/></svg>
+    <span class="brand__word" aria-hidden="true">BRRN</span>
+  </a>
+  <a class="head__cta" href="../">Retour au site</a>
+</header>
+
+<main class="demo wrap wrap--narrow">
+  <p class="demo__tag">Projet démo, commerce fictif. Rien n’est envoyé.</p>
+
+  <p class="label" id="etape">Institut Exemple</p>
+  <h1 class="display" id="question" tabindex="-1">Essayez la réservation.</h1>
+  <noscript><p class="lead recap">Cette démo a besoin de JavaScript. <a href="../">Retour au site</a></p></noscript>
+
+  <div class="choix" id="choix" hidden></div>
+
+  <form class="saisie" id="saisie" hidden>
+    <p class="lead" id="recap"></p>
+    <input id="prenom" name="prenom" type="text" maxlength="30" required autocomplete="given-name" autocapitalize="words" enterkeyhint="send" aria-labelledby="question">
+    <button class="btn" type="submit">Envoyer ma demande</button>
+  </form>
+
+  <section id="recu" hidden>
+    <div class="fil">
+      <p class="bulle" id="message"></p>
+      <p class="note fil__rep">Il répond. C’est confirmé.</p>
+      <p class="bulle bulle--rep" id="reponse"></p>
+    </div>
+    <p class="suite">
+      <a class="btn" href="https://wa.me/33630835978?text=Bonjour%20Andy%2C%20j'ai%20vu%20BRRN.%20J'aimerais%20la%20maquette%20gratuite%20de%20ma%20page%20d'accueil." rel="noopener">Recevoir ma maquette gratuite</a>
+      <button class="btn btn--ghost" type="button" id="recommencer">Recommencer</button>
+    </p>
+  </section>
+
+  <button class="demo__retour" id="retour" type="button" hidden>Étape précédente</button>
+</main>
+
+<script>
+/* Démo de réservation : tout reste dans la page, rien n'est envoyé ni enregistré. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var PRESTATIONS = [['Soin du visage', '1\u00a0h'], ['Manucure', '45\u00a0min'], ['Épilation', '30\u00a0min']];
+  var HEURES = ['10\u00a0h', '11\u00a0h\u00a030', '14\u00a0h', '15\u00a0h\u00a030', '17\u00a0h', '18\u00a0h\u00a030'];
+
+  /* Les cinq prochains jours d'ouverture, à partir de demain (fermé le dimanche et le lundi). */
+  function jours() {
+    var liste = [], j = new Date();
+    while (liste.length < 5) {
+      j.setDate(j.getDate() + 1);
+      if (j.getDay() > 1) liste.push([j.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })]);
+    }
+    return liste;
+  }
+  var ETAPES = [
+    { cle: 'prestation', q: 'Quelle prestation\u00a0?', options: function () { return PRESTATIONS; } },
+    { cle: 'jour', q: 'Quel jour\u00a0?', options: jours },
+    { cle: 'heure', q: 'À quelle heure\u00a0?', options: function () { return HEURES.map(function (h) { return [h]; }); } },
+    { cle: 'prenom', q: 'Votre prénom\u00a0?' }
+  ];
+  var choix = {}, etape = 0;
+
+  function afficher(n, focus) {
+    etape = n;
+    var e = ETAPES[n], fini = !e;
+    document.body.className = fini ? 't-dark' : 't-light';
+    if (fini) document.documentElement.removeAttribute('data-head'); else document.documentElement.setAttribute('data-head', 'light');
+    $('retour').hidden = n === 0 || fini;
+    $('etape').textContent = fini ? 'Sur le WhatsApp du commerçant' : 'Institut Exemple · ' + (n + 1) + ' sur ' + ETAPES.length;
+    $('question').textContent = fini ? 'Il reçoit ce message.' : e.q;
+    $('choix').hidden = fini || !e.options;
+    $('saisie').hidden = fini || !!e.options;
+    $('recu').hidden = !fini;
+    if (e && e.options) {
+      $('choix').className = 'choix' + (e.cle === 'heure' ? ' choix--heures' : '');
+      $('choix').textContent = '';
+      e.options().forEach(function (o) {
+        var b = document.createElement('button'), t = document.createElement('span');
+        b.type = 'button';
+        t.textContent = o[0].charAt(0).toUpperCase() + o[0].slice(1);
+        b.appendChild(t);
+        if (o[1]) { var d = document.createElement('small'); d.textContent = o[1]; b.appendChild(d); }
+        b.addEventListener('click', function () { choix[e.cle] = o[0]; afficher(n + 1, true); });
+        $('choix').appendChild(b);
+      });
+    } else if (e) {
+      $('recap').textContent = choix.prestation + ', ' + choix.jour + ' à ' + choix.heure + '.';
+    } else {
+      $('message').textContent = 'Bonjour, je souhaite réserver\u00a0: ' + choix.prestation + ', ' + choix.jour + ' à ' + choix.heure + '. Prénom\u00a0: ' + choix.prenom + '.';
+      $('reponse').textContent = 'C’est noté, à ' + choix.jour.split(' ')[0] + '.';
+    }
+    if (focus) { window.scrollTo(0, 0); (e && !e.options ? $('prenom') : $('question')).focus({ preventScroll: true }); }
+  }
+
+  $('saisie').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    choix.prenom = $('prenom').value.trim();
+    if (!choix.prenom) { $('prenom').value = ''; $('prenom').reportValidity(); return; }
+    $('prenom').blur();                  // ferme le clavier du téléphone
+    afficher(ETAPES.length, true);
+  });
+  $('retour').addEventListener('click', function () { afficher(etape - 1, true); });
+  $('recommencer').addEventListener('click', function () { choix = {}; $('prenom').value = ''; afficher(0, true); });
+  afficher(0, false);
+})();
+</script>
+</body>
+</html>
