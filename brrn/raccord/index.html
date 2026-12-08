@@ -68,6 +68,7 @@ h1 span{display:block;color:var(--bleu)}
 .page-reservation .hero .t{min-height:0}
 .infos{margin:0 var(--marge);padding:16px 18px;background:var(--doux);border-radius:var(--rayon);font-size:17px;text-wrap:balance}
 .statut{font-weight:600;margin-bottom:4px}
+.toujours{margin-bottom:4px} /* fermé : la demande part quand même (Andy, 08/12/2026) */
 .statut::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--vert);margin-right:9px;vertical-align:.1em}
 .infos b{font-weight:600}
 .infos .actions{display:flex;gap:24px}
@@ -368,7 +369,7 @@ document.querySelectorAll(SITE.demo?"[data-client]":"[data-demo]").forEach(e=>e.
 $("#nom").textContent=SITE.nom; $("#lieu").textContent=SITE.metier+", "+SITE.ville;
 const itineraire=SITE.adresse&&"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(SITE.nom+", "+SITE.adresse);
 const telLien=SITE.telephone&&"tel:+33"+SITE.telephone.replace(/\D/g,"").replace(/^0/,"");
-$("#infos").innerHTML=(statut()?`<p class="statut" id="statut">${statut()}</p>`:"")+`<b>Ouvert ${joursOuverts()}</b>, ${SITE.heures}`+(SITE.zone?`<br>Intervient : ${SITE.zone}`:"")+(SITE.adresse?`<br>${SITE.adresse}`:"")+(itineraire||telLien?`<div class="actions">${itineraire?`<a href="${itineraire}" target="_blank" rel="noopener">Y aller</a>`:""}${telLien?`<a href="${telLien}">Appeler</a>`:""}</div>`:"");
+$("#infos").innerHTML=(statut()?`<p class="statut" id="statut">${statut()}</p>`+(/^Fermé/.test(statut())?`<p class="toujours">Votre demande part dès maintenant.</p>`:""):"")+`<b>Ouvert ${joursOuverts()}</b>, ${SITE.heures}`+(SITE.zone?`<br>Intervient : ${SITE.zone}`:"")+(SITE.adresse?`<br>${SITE.adresse}`:"")+(itineraire||telLien?`<div class="actions">${itineraire?`<a href="${itineraire}" target="_blank" rel="noopener">Y aller</a>`:""}${telLien?`<a href="${telLien}">Appeler</a>`:""}</div>`:"");
 $("#apres").textContent=`Votre demande part sur le WhatsApp ${/^[aeiouyéèêàâîôû]/i.test(SITE.qui)?"d’":"de "}${SITE.qui}, qui vous répond.`;
 if(!SITE.demo){$("#pied-nom").textContent=SITE.nom;$("#pied-adresse").textContent=SITE.adresse;$("#pied-horaires").textContent=`Ouvert ${joursOuverts()}, ${SITE.heures}`;
   const t=$("#pied-tel");if(SITE.telephone){t.textContent=SITE.telephone;t.href="tel:+33"+SITE.telephone.replace(/\D/g,"").replace(/^0/,"")}else t.remove()}
