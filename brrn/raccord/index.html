@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Démo : garder noindex. Vrai client : supprimer cette ligne. -->
+<meta name="robots" content="noindex, nofollow">
+<title>Raccord, plombier chauffagiste à Strasbourg</title>
+<meta name="claude:search" content="Projet démo d’un site de plombier chauffagiste fictif à Strasbourg, avec une page de réservation. On choisit le problème dans une liste illustrée de photos, ou sur une maison dessinée en coupe à l’ordinateur, puis le jour et le moment, et la demande part sur WhatsApp. Photos de plomberie, fond sable, titres en serif, cuivre et vert-de-gris.">
+<meta name="description" content="Fuite, évier bouché, chaudière : demandez le passage du plombier le jour qui vous va. Réponse sur WhatsApp.">
+<meta property="og:title" content="Raccord, plombier chauffagiste à Strasbourg">
+<meta property="og:description" content="Demandez le passage du plombier le jour qui vous va.">
+<!-- Vrai client : og:image en adresse complète (https://…/photos/partage.jpg, 1200 × 630), favicon, et le bloc JSON-LD de la formation (@type Plumber). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Onest:wght@400;600&display=swap">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* VOICE  : un plombier de quartier, direct et calme. Une seule action : demander un passage.
+   IDEA   : la maison en coupe (ordinateur) et une photo devant chaque problème (téléphone) : on montre ce qui ne va pas, le problème se coche.
+   PICTURE: la fuite qui se répare à l'ouverture, Thomas qui sonne, la caisse à outils ; la maison dessinée sur le bleu de travail.
+   COLOUR : sable (calcaire, enduit), fonte, bleu de travail pour la confiance (7 leaders sur 7), cuivre vif seulement pour agir (6 sur 7 : bouton chaud sur bleu). Vert : « ouvert » et « prêt ». TYPE : DM Serif Display pour dire, Onest pour lire.
+   LAYOUT : design-taste-frontend « Type and nothing else » (graine 1728558536) : le premier écran n'est fait que de mots ; dès 960 px, la maison reste à gauche. */
+:root{
+  --fond:#DDD6C6;      /* sable : fond de page */
+  --encre:#2A2A26;     /* fonte : texte, choix faits */
+  --doux:#D2CAB8;      /* cases, champs */
+  --gris:#4F4D45;      /* texte secondaire */
+  --trait:#BDB4A0;     /* filets */
+  --sur-encre:#EDEDEA; /* texte posé sur --encre */
+  --cuivre:#9A4E2C;    /* message d'erreur, étiquette choisie */
+  --bleu:#24457A;      /* bleu de travail : deuxième encre du titre, fond de la maison */
+  --agir:#B5471B;      /* cuivre vif : les boutons pour agir, rien d'autre */
+  --cuivre-vif:#D08455;/* les tuyaux et l'objet choisi, sur le bleu */
+  --vert:#3F5A2A;      /* « ouvert maintenant » et la coche de la demande prête */
+  --mur:#ECE8DF;
+  --titre:"DM Serif Display",Georgia,serif; --poids-titre:400; --serre:-.02em;
+  --texte:Onest,system-ui,sans-serif;
+  --rayon:6px;
+  --marge:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--fond);color:var(--encre);font:400 17px/1.5 var(--texte);-webkit-font-smoothing:antialiased}
+.page{max-width:600px;margin:0 auto}
+.demo{background:var(--encre);color:var(--sur-encre);font-size:13px;padding:7px var(--marge);text-align:center;text-wrap:balance}
+header{padding:18px var(--marge) 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.nom{font:var(--poids-titre) 28px/1 var(--titre);letter-spacing:var(--serre)}
+.lieu{font-size:15px;color:var(--gris);text-align:right}
+/* photo 4:5 (3:2 pour .large), jamais plus haute que la moitié de l'écran : hauteur fixée, pas aspect-ratio */
+.photo{--l:calc(min(100vw,560px) - 40px);position:relative;margin:0 var(--marge);height:min(calc(var(--l)*1.25),50svh);background:var(--doux);border-radius:var(--rayon);overflow:hidden;display:grid;place-items:center}
+.photo.large{height:min(calc(var(--l)/1.5),50svh)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.photo .repare{z-index:2;opacity:0}
+.photo span{font-size:15px;color:var(--gris)}
+.photo:has(img) span{display:none}
+/* l'accueil : la photo de la fuite, réparée au bout de deux secondes, puis le titre en deux encres, la phrase et le bouton */
+.hero .photo{margin:0;border-radius:0;--l:min(100vw,560px);height:min(calc(var(--l)*1.25),40svh)}
+.hero .t{padding:24px var(--marge) 28px}
+h1{font:var(--poids-titre) clamp(42px,12vw,64px)/.94 var(--titre);letter-spacing:var(--serre);text-wrap:balance}
+h1 span{display:block;color:var(--bleu)}
+.t .bas{padding-top:14px}
+.t p{font-size:19px;line-height:1.4;max-width:21em}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:58px;margin-top:22px;padding:0 26px;border:0;border-radius:var(--rayon);background:var(--agir);color:#fff;font:600 19px/1 var(--texte);text-decoration:none;cursor:pointer}
+.urgence{margin-top:10px;font-size:15px;color:var(--gris)}
+.urgence a{display:inline-flex;align-items:center;min-height:44px;color:var(--encre);font-weight:600}
+.page-reservation .hero .photo,.page-reservation .hero .cta,.page-reservation .urgence,.page-reservation .avant,.page-reservation .venue{display:none}
+.page-reservation .hero .t{min-height:0}
+.infos{margin:0 var(--marge);padding:16px 18px;background:var(--doux);border-radius:var(--rayon);font-size:17px;text-wrap:balance}
+.statut{font-weight:600;margin-bottom:4px}
+.statut::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--vert);margin-right:9px;vertical-align:.1em}
+.infos b{font-weight:600}
+.infos .actions{display:flex;gap:24px}
+.infos a{color:inherit;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+section{padding:64px var(--marge) 0}
+.avant{padding-top:40px}.avant .photo{margin:0}.avant+.questions{padding-top:40px}
+/* l'arrivée : la photo, une phrase, trois étapes vraies (rien d'inventé) */
+.venue .photo{margin:0}.venue h2{margin-top:28px}
+.pas{list-style:none;display:grid;gap:14px}
+.pas li{display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:start;font-size:18px;line-height:1.4}
+.pas b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--encre);color:var(--sur-encre);font:600 16px/1 var(--texte)}
+h2{font:var(--poids-titre) 34px/1.04 var(--titre);letter-spacing:var(--serre);margin-bottom:18px;text-wrap:balance}
+.note{font-size:15px;color:var(--gris);margin:-8px 0 14px}
+/* la réservation : des boutons qui ressemblent à des boutons, rien d'autre */
+.choix{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px}
+.choix button{min-height:54px;border:0;background:var(--doux);color:var(--encre);border-radius:var(--rayon);padding:10px 6px 9px;font:600 17px/1.15 var(--texte);text-align:center;cursor:pointer}
+.choix button[disabled]{opacity:.4;cursor:default;text-decoration:line-through}
+.choix button small{display:block;font:400 13px/1.2 var(--texte);color:var(--gris);margin-top:3px}
+.choix.liste{grid-template-columns:1fr}
+.choix.liste button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 16px;font-size:17px}
+.choix.liste button small{margin:0;font-size:15px;flex:none}
+.choix button.on{background:var(--encre);color:var(--sur-encre)}
+.choix button.on small{color:inherit;opacity:.8}
+/* une photo par problème, pour le reconnaître sans lire */
+#c-quoi button{display:grid;grid-template-columns:64px 1fr;align-items:center;column-gap:14px;padding:8px 14px 8px 8px}
+#c-quoi button small{grid-column:2;margin-top:-2px}
+.vignette{grid-row:span 2;width:64px;height:64px;border-radius:4px;object-fit:cover;background:var(--trait)}
+#c-quoi button span{align-self:end}#c-quoi button small{align-self:start}
+.jours button small{margin:0 0 3px}
+.choix sup{font-size:.62em;vertical-align:.5em;line-height:0}
+.ligne{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--trait)}
+.qte button{width:44px;height:44px}
+label.h2{display:block}
+input,textarea{width:100%;border:1px solid var(--trait);background:var(--doux);border-radius:var(--rayon);padding:15px 14px;font:400 17px/1.3 var(--texte);color:var(--encre)}
+input::placeholder,textarea::placeholder{color:var(--gris)}
+textarea{min-height:104px;resize:vertical}
+.recap{margin:44px var(--marge) 0;padding:16px 18px;background:var(--encre);color:var(--sur-encre);border-radius:var(--rayon)}
+.recap .l{display:flex;justify-content:space-between;gap:16px;font-size:15px;padding:5px 0}
+.recap .l span{text-align:right}
+.recap .l b{font-weight:600}
+.recap .total{margin-top:8px;padding-top:10px;font-size:17px}
+.envoyer{display:block;width:calc(100% - 2 * var(--marge));margin:14px var(--marge) 0;border:0;background:var(--agir);color:#fff;font:600 19px/1 var(--texte);padding:21px 0;border-radius:var(--rayon);cursor:pointer}
+.apres{padding:12px var(--marge) 0;font-size:15px;color:var(--gris)}
+.erreur{padding:12px var(--marge) 0;font:600 15px/1.35 var(--texte);color:var(--cuivre)}
+.ok{display:none;padding:96px var(--marge) 40px}
+.ok h1{font-size:clamp(40px,11vw,60px)}
+.ok p{margin-top:16px;font-size:19px;max-width:21em}
+.ok .apres{padding:12px 0 0}
+.ok .apres a,.ok .retour{color:var(--encre);font:600 15px/1 var(--texte);background:none;border:0;padding:15px 0;display:inline-block;cursor:pointer;text-decoration:underline}
+body.envoye main>:not(.hero){display:none!important}body.envoye .hero{display:none} body.envoye .ok{display:block}
+.coche{display:block;width:56px;height:56px;margin-bottom:28px;fill:none;stroke:var(--vert);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+footer{margin:96px var(--marge) 0;padding:0 0 48px;font-size:15px;color:var(--gris)}
+footer p+p{margin-top:6px}
+footer a{display:inline-block;padding:13px 0;color:var(--encre);font-weight:600}
+footer details{margin-top:14px}
+footer summary{cursor:pointer;padding:13px 0;color:var(--encre)}
+footer details p{margin-top:8px}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+.cta:active,.envoyer:active,.choix button:active{transform:scale(.97)}
+/* barre fixe : le nom et le bouton de l'accueil, entre l'accueil et la réservation */
+.barre{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px 8px var(--marge);background:var(--doux);color:var(--encre);text-decoration:none;transform:translateY(-110%)}
+.barre.montre{transform:none}
+/* téléphone et tablette : la barre en bas, sous le pouce */
+@media (max-width:959px){.barre{top:auto;bottom:0;transform:translateY(110%);padding-bottom:calc(8px + env(safe-area-inset-bottom))}}
+.barre b{font:var(--poids-titre) 28px/1.1 var(--titre);letter-spacing:var(--serre);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barre span{flex:none;display:flex;align-items:center;min-height:46px;padding:0 16px;background:var(--agir);color:#fff;font:600 17px/1 var(--texte);border-radius:var(--rayon)}
+body.envoye .barre,.page-reservation .barre{display:none}
+.questions{padding-top:80px}
+.questions details{background:var(--doux);border-radius:var(--rayon);padding:0 18px}
+.questions details+details{margin-top:8px}
+.questions summary{display:flex;align-items:center;min-height:58px;font-weight:600;cursor:pointer;list-style:none}
+.questions summary::-webkit-details-marker{display:none}
+.questions summary::after{content:"+";margin-left:auto;padding-left:16px;font-weight:400}
+.questions details[open] summary::after{content:"–"}
+.questions details p{padding:0 0 18px;max-width:34em}
+/* la maison en coupe : on touche ce qui ne va pas */
+.maison{position:relative;margin:0 0 18px;padding:16px 12px 12px;background:var(--bleu);border-radius:var(--rayon);color:var(--sur-encre)}
+.plan{position:relative;margin:0 auto;max-width:520px;aspect-ratio:320/300}
+.plan svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.maison figcaption{margin-top:8px;font-size:15px;text-align:center}
+.maison button{position:absolute;border:0;background:none;padding:0;border-radius:4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.maison button:focus-visible{outline:3px solid var(--sur-encre);outline-offset:-2px}
+.toit{fill:var(--encre)}
+.mur{fill:var(--mur);stroke:var(--encre);stroke-width:2}
+.dalle{fill:var(--encre)}
+.cloison,.sol{fill:none;stroke:var(--encre);stroke-width:2;stroke-linecap:round}
+.sol{stroke-width:3}
+.tuyau{fill:none;stroke:var(--cuivre-vif);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.corps{fill:#fff;stroke:var(--encre);stroke-width:1.6;stroke-linejoin:round}
+.trait{fill:none;stroke:var(--encre);stroke-width:1.3;stroke-linecap:round}
+.goutte{fill:#5B8FB0;opacity:0}
+.s0 .i0 .corps,.s1 .i1 .corps,.s2 .i2 .corps,.s3 .i3 .corps{fill:var(--cuivre-vif)}
+.s0 .goutte{opacity:1}
+body:has(#c-quoi [data-i="0"]:hover) .i0 .corps,body:has(#c-quoi [data-i="1"]:hover) .i1 .corps,body:has(#c-quoi [data-i="2"]:hover) .i2 .corps,body:has(#c-quoi [data-i="3"]:hover) .i3 .corps{fill:#F2D2BC}
+.etq{display:none;position:absolute;left:6px;top:6px;white-space:nowrap;padding:4px 9px;border-radius:4px;background:var(--encre);color:var(--sur-encre);font:600 15px/1.2 var(--texte)}
+.scene .etq{display:block}
+.maison button[aria-pressed="true"] .etq{background:var(--cuivre);color:#fff}
+.cote{display:none}
+/* tablette : une colonne plus large */
+@media (min-width:700px){
+  :root{--marge:40px}
+  .page{max-width:720px}
+  h2{font-size:42px}
+}
+/* ordinateur : la maison reste à gauche, on lit et on réserve à droite */
+@media (min-width:960px){
+  :root{--marge:24px}
+  .hero .photo{position:fixed;inset:0 auto 0 0;z-index:2;width:50vw;height:100vh}
+  body.defile .hero .photo{opacity:0;visibility:hidden}
+  .cote{z-index:1;display:flex;flex-direction:column;justify-content:center;position:fixed;inset:0 auto 0 0;width:50vw;padding:4vh 4vw;background:var(--bleu)}
+  .scene .maison{margin:0;padding:0;background:none}
+  .scene .plan{max-width:min(100%,calc((100vh - 140px) * 320 / 300))}
+  .scene figcaption{margin-top:18px;font-size:17px}
+  .barre{left:50vw}
+  .page{max-width:none;margin:0 0 0 50vw}
+  header,main,.ok{max-width:620px;margin-left:auto;margin-right:auto}
+  footer{max-width:572px;margin-left:auto;margin-right:auto}
+  .hero .t{display:flex;flex-direction:column;min-height:calc(100vh - 110px);padding-top:14vh}
+  .t .bas{margin-top:auto;padding-top:36px}
+  h1{font-size:clamp(56px,5vw,80px)}
+  #e-quoi .maison{display:none}
+  .pas{grid-template-columns:repeat(3,1fr);gap:22px}.pas li{grid-template-columns:1fr;row-gap:12px;font-size:17px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .barre{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .cta,.envoyer,.choix button{transition:transform .15s,background-color .2s,color .2s}
+  .corps{transition:fill .25s}
+  .hero .photo{transition:opacity .7s,visibility .7s}
+  .hero .photo img{animation:pose 1.6s cubic-bezier(.2,.7,.2,1) both}
+  .hero .photo .repare{animation:pose 1.6s cubic-bezier(.2,.7,.2,1) both,repare 1.4s 1.9s ease-in-out forwards}
+  .hero h1{animation:masque 1s cubic-bezier(.2,.7,.2,1) both}
+  .hero h1 span{animation:masque 1s .12s cubic-bezier(.2,.7,.2,1) both}
+  .hero .bas{animation:monte .9s .3s cubic-bezier(.2,.7,.2,1) both}
+  .js [data-rev]{transform:translateY(32px);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .js [data-rev].vu{transform:none}
+  .js .photo[data-rev]{transform:none;clip-path:inset(12% 0 0 0 round var(--rayon));transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}
+  .js .photo[data-rev] img{transform:scale(1.12);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+  .js .photo[data-rev].vu{clip-path:inset(0 0 0 0 round var(--rayon))}
+  .js .photo[data-rev].vu img{transform:none}
+  .js .pas[data-rev]{transform:none}
+  .js .pas[data-rev] li{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .pas[data-rev].vu li{opacity:1;transform:none}
+  .js .pas li:nth-child(2){transition-delay:.15s}.js .pas li:nth-child(3){transition-delay:.3s}
+  .pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+  .s0 .goutte{animation:goutte 1.4s ease-in infinite}
+  body.envoye .coche *{stroke-dasharray:var(--d);animation:trace .7s ease-out both}
+  body.envoye .coche path{animation-delay:.5s}
+  body.envoye .ok>:not(.coche){animation:apparait .8s .3s cubic-bezier(.2,.7,.2,1) both}
+}
+@keyframes masque{from{clip-path:inset(0 0 100% 0);transform:translateY(.3em)}to{clip-path:inset(0 0 -20% 0)}}
+@keyframes monte{from{transform:translateY(24px)}}
+@keyframes pose{from{transform:scale(1.1)}}
+@keyframes repare{to{opacity:1}}
+@keyframes apparait{from{opacity:0;transform:translateY(24px)}}
+@keyframes pop{50%{transform:scale(1.35)}}
+@keyframes trace{from{stroke-dashoffset:var(--d)}}
+@keyframes goutte{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+</style>
+</head>
+<body class="compo-a">
+<a class="barre" id="barre" href="#reserver" inert><b id="barre-nom"></b><span id="barre-cta"></span></a>
+<aside class="cote" aria-label="La maison en coupe"><div class="scene" id="scene"></div></aside>
+<div class="page">
+<p class="demo" data-demo>Projet démo BRRN : commerce fictif, photos générées par IA.</p>
+<header><div class="nom" id="nom"></div><div class="lieu" id="lieu"></div></header>
+<main>
+<div class="hero">
+  <figure class="photo"><img src="photos/accueil.webp" alt="Une main serre à la clé un raccord en cuivre qui goutte, sous un évier." fetchpriority="high" onerror="this.remove()"><img class="repare" src="photos/repare.webp" alt="" onerror="this.remove()"><span>Photo à venir</span></figure>
+  <div class="t">
+    <h1>Un plombier, <span>le jour choisi.</span></h1>
+    <div class="bas">
+      <p>Dites-nous ce qui ne va pas et le jour qui vous arrange. On vous répond sur WhatsApp.</p>
+      <a class="cta" href="#reserver">Demander un passage</a>
+    </div>
+  </div>
+</div>
+<div class="infos" id="infos" data-rev></div>
+
+<section id="saison" hidden>
+  <h2 class="grand" id="saison-titre"></h2>
+  <p id="saison-phrase"></p>
+  <button class="cta" id="saison-bouton"></button>
+</section>
+
+<div id="reserver"></div>
+<section id="vous">
+  <h2><label for="n">À quel nom ?</label></h2>
+  <input id="n" autocomplete="name" placeholder="Votre nom">
+</section>
+<div class="recap" id="recap" aria-live="polite"></div>
+<p class="erreur" id="erreur" role="alert" hidden></p>
+<button class="envoyer" id="envoyer">Préparer ma demande</button>
+<p class="apres" id="apres"></p>
+<section class="venue">
+  <figure class="photo large" data-rev><img src="photos/arrivee.webp" alt="Le plombier sonne à la porte d’un immeuble ancien, sa caisse à outils à la main." loading="lazy" onerror="this.remove()"><span>Photo à venir</span></figure>
+  <h2 data-rev>Le jour choisi, Thomas sonne.</h2>
+  <ol class="pas" data-rev>
+    <li><b>1</b>À toute heure, vous dites ce qui ne va pas et le jour qui vous arrange.</li>
+    <li><b>2</b>Thomas vous répond sur WhatsApp.</li>
+    <li><b>3</b>Le prix vous est donné avant de commencer. Au-delà de 150 €, un devis écrit.</li>
+  </ol>
+</section>
+<section class="avant"><figure class="photo large" data-rev><img src="photos/atelier.webp" alt="La caisse à outils ouverte : raccords en cuivre et en laiton, clé, téflon, coupe-tube." loading="lazy" onerror="this.remove()"><span>Photo à venir</span></figure></section>
+<section class="questions" id="questions" data-rev></section>
+</main>
+
+<div class="ok"><svg class="coche" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" style="--d:151"/><path d="M15 27l7 7 15-15" style="--d:32"/></svg>
+  <h1>Votre demande est prête.</h1><p id="okp"></p>
+  <a class="cta" id="whatsapp" target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
+  <p class="apres">Elle part quand vous appuyez sur Envoyer, dans WhatsApp. Une photo de la fuite ou de la plaque de la chaudière ? Ajoutez-la dans la conversation.</p>
+  <p class="apres">Pas de WhatsApp ? <a id="sms">Envoyer par SMS</a></p>
+  <button class="retour" id="retour">Modifier ma demande</button>
+</div>
+
+<footer data-demo>
+  <p>Vous êtes plombier ou chauffagiste ? Le même site pour votre entreprise : 550 €, payé à la fin.</p>
+  <a href="https://brunframe.github.io/brrn/rdv/">Réserver 15 minutes avec BRRN</a>
+</footer>
+<footer data-client>
+  <p><b id="pied-nom"></b></p><p id="pied-adresse"></p><p id="pied-horaires"></p>
+  <a id="pied-tel"></a>
+  <details><summary>Mentions légales</summary>
+    <p>Éditeur : [Nom ou raison sociale], [forme : entrepreneur individuel / SARL…], [adresse], SIRET [numéro], [n° au Registre national des entreprises, métiers de l’artisanat, si artisan]. Téléphone : [numéro]. Courriel : [adresse].</p>
+    <p>Assurance décennale : [assureur], contrat [numéro], zone couverte [zone].</p>
+    <p>Directeur de la publication : [prénom nom].</p>
+    <p>Hébergeur : [nom, adresse et téléphone de l’hébergeur].</p>
+    <p>Données : ce site n’enregistre rien et ne dépose aucun cookie. Votre demande part depuis votre téléphone, par WhatsApp ou SMS, directement chez [Nom], qui s’en sert seulement pour vous répondre et l’efface au bout de [durée]. Pour y accéder ou la faire effacer : [courriel ou téléphone]. Réclamation possible auprès de la CNIL (cnil.fr).</p>
+    <p>Site réalisé par BRRN Booking, Strasbourg.</p>
+  </details>
+</footer>
+</div>
+
+<script>
+// Moteur du 08/12/2026, 7 h 40. À recopier tel quel dans chaque démo ; une démo qui porte une date plus ancienne se met à jour.
+/* ===== CONTENU : on remplit ce bloc pour chaque site (formation : Jarvis, formation/site.md) ===== */
+const SITE={
+  demo:true,
+  nom:"Raccord", metier:"Plomberie, chauffage", ville:"Strasbourg",
+  zone:"Strasbourg et 15 km autour",
+  adresse:"",
+  telephone:"",
+  whatsapp:"",
+  demande:"Demande de passage",
+  qui:"Thomas",
+  ouvert:[1,2,3,4,5],
+  heures:"8 h à 12 h et 13 h 30 à 17 h 30",
+  fermetures:["12-25","12-26","01-01"],
+  delai:1,
+  nbJours:6,
+  etapes:[
+    {id:"quoi", titre:"Qu’est-ce qui ne va pas ?", type:"choix", ligne:"Problème", manque:"le problème", affichage:"liste", note:"Prix TTC, déplacement compris.",
+     options:[["Une fuite d’eau","dès 100 €"],["Évier ou WC bouché","dès 100 €"],["Plus de chauffage ou d’eau chaude","diagnostic dès 120 €"],["Entretien de la chaudière","dès 150 €"],["Installer, remplacer","sur devis"]]},
+    {id:"jour", titre:"Quel jour pour le passage ?", type:"jour", ligne:"Passage", manque:"le jour"},
+    {id:"moment", titre:"Plutôt", type:"choix", ligne:"Moment", manque:"le moment", affichage:"grille",
+     options:[["Le matin","8 h à 12 h"],["L’après-midi","13 h 30 à 17 h 30"]]},
+    {id:"detail", titre:"En une phrase ?", type:"texte", facultatif:true, ligne:"Précisions", placeholder:"Exemple : ça goutte sous l’évier depuis ce matin."}
+  ],
+  questions:[
+    ["Combien ça coûte ?","Les prix « dès » sont dans la liste. Le prix exact vous est donné sur place, avant de commencer. Au-delà de 150 €, par un devis écrit."],
+    ["C’est urgent ?","Pour une fuite qui inonde ou une maison sans chauffage, appelez directement. Cette page sert aux passages qui peuvent attendre un jour ou deux."],
+    ["Un empêchement ?","Écrivez sur WhatsApp, on décale le passage."],
+    ["Faut-il une application ?","Non. Vous préparez votre demande ici, elle part sur WhatsApp."]
+  ],
+  total:false,
+  video:"",
+  saison:null
+};
+/* ===== Interaction signature : écrire window.quandChange=etat=>{…} ; elle est appelée à chaque changement ===== */
+
+const $=s=>document.querySelector(s), P=new URLSearchParams(location.search);
+const auj=new Date(); auj.setHours(0,0,0,0);
+const deux=n=>String(n).padStart(2,"0"), mmjj=d=>deux(d.getMonth()+1)+"-"+deux(d.getDate()), iso=d=>d.getFullYear()+"-"+mmjj(d);
+const ouvertLe=d=>SITE.ouvert.includes(d.getDay())&&!SITE.fermetures.some(f=>f===mmjj(d)||f===iso(d));
+const dansPeriode=p=>{if(!p)return true;const x=mmjj(auj);return p.du<=p.au?x>=p.du&&x<=p.au:x>=p.du||x<=p.au};
+const NOMS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const majuscule=s=>s[0].toUpperCase()+s.slice(1);
+const semaine=d=>majuscule(d.toLocaleDateString("fr-FR",{weekday:"short"}));
+const date=d=>(d.getDate()==1?"1<sup>er</sup>":d.getDate())+" "+d.toLocaleDateString("fr-FR",{month:"short"});
+const texteJour=d=>`${semaine(d)} ${date(d)}`.replace(/<[^>]+>/g,"");
+// Horaires lus dans SITE.heures (« 9 h 30 à 12 h 30 et 14 h à 19 h ») : ouvert maintenant ou non, et les heures déjà passées aujourd'hui
+const PLAGES=[...SITE.heures.matchAll(/(\d{1,2}) h(?: ?(\d{2}))? à (\d{1,2}) h(?: ?(\d{2}))?/g)].map(m=>[m[1]*60+ +(m[2]||0),m[3]*60+ +(m[4]||0)]);
+const maint=new Date(), minutes=maint.getHours()*60+maint.getMinutes(), hm=m=>Math.floor(m/60)+" h"+(m%60?" "+deux(m%60):"");
+const heureDe=o=>{const m=o[0].match(/^(\d{1,2}) h(?: ?(\d{2}))?/);return m?m[1]*60+ +(m[2]||0):null};
+const DERNIERE=Math.max(...SITE.etapes.flatMap(e=>e.type=="choix"?e.options.map(heureDe):[]).filter(m=>m!=null)); // la dernière heure réservable
+const tard=isFinite(DERNIERE)?minutes>DERNIERE-60:PLAGES.length&&minutes>PLAGES.at(-1)[1]-60; // plus aucune heure possible aujourd'hui : on propose à partir de demain
+function statut(){if(!PLAGES.length)return"";
+  if(ouvertLe(auj)){const p=PLAGES.find(([a,b])=>minutes>=a&&minutes<b);if(p)return`Ouvert maintenant, jusqu’à ${hm(p[1])}`;
+    const s=PLAGES.find(([a])=>minutes<a);if(s)return`Fermé pour l’instant. Ouvre à ${hm(s[0])}`}
+  for(let i=1;i<15;i++){const d=new Date(auj);d.setDate(d.getDate()+i);if(ouvertLe(d))return`Fermé. Ouvre ${i==1?"demain":NOMS[d.getDay()]} à ${hm(PLAGES[0][0])}`}
+  return""}
+const JOURS=[],d0=new Date(auj);d0.setDate(d0.getDate()+SITE.delai+(!SITE.delai&&tard?1:0));
+for(const d=d0;JOURS.length<SITE.nbJours;d.setDate(d.getDate()+1))if(ouvertLe(d))JOURS.push(new Date(d));
+// « du mardi au samedi » quand les jours se suivent, sinon la liste
+function joursOuverts(){const o=[1,2,3,4,5,6,0].filter(j=>SITE.ouvert.includes(j));const suite=o.every((j,i)=>!i||j==(o[i-1]+1)%7);
+  return o.length==7?"tous les jours":suite&&o.length>2?`du ${NOMS[o[0]]} au ${NOMS[o.at(-1)]}`:o.map(j=>NOMS[j]).join(", ").replace(/, ([^,]*)$/," et $1")}
+
+document.querySelectorAll(SITE.demo?"[data-client]":"[data-demo]").forEach(e=>e.remove());
+$("#nom").textContent=SITE.nom; $("#lieu").textContent=SITE.metier+", "+SITE.ville;
+const itineraire=SITE.adresse&&"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(SITE.nom+", "+SITE.adresse);
+const telLien=SITE.telephone&&"tel:+33"+SITE.telephone.replace(/\D/g,"").replace(/^0/,"");
+$("#infos").innerHTML=(statut()?`<p class="statut" id="statut">${statut()}</p>`:"")+`<b>Ouvert ${joursOuverts()}</b>, ${SITE.heures}`+(SITE.zone?`<br>Intervient : ${SITE.zone}`:"")+(SITE.adresse?`<br>${SITE.adresse}`:"")+(itineraire||telLien?`<div class="actions">${itineraire?`<a href="${itineraire}" target="_blank" rel="noopener">Y aller</a>`:""}${telLien?`<a href="${telLien}">Appeler</a>`:""}</div>`:"");
+$("#apres").textContent=`Votre demande part sur le WhatsApp ${/^[aeiouyéèêàâîôû]/i.test(SITE.qui)?"d’":"de "}${SITE.qui}, qui vous répond.`;
+if(!SITE.demo){$("#pied-nom").textContent=SITE.nom;$("#pied-adresse").textContent=SITE.adresse;$("#pied-horaires").textContent=`Ouvert ${joursOuverts()}, ${SITE.heures}`;
+  const t=$("#pied-tel");if(SITE.telephone){t.textContent=SITE.telephone;t.href="tel:+33"+SITE.telephone.replace(/\D/g,"").replace(/^0/,"")}else t.remove()}
+
+const etat={};
+SITE.etapes.forEach(e=>{etat[e.id]=e.type=="choix"?(e.multiple?[]:-1):e.type=="quantites"?e.options.map(()=>0):e.type=="jour"?null:""});
+let dernier=null;
+$("#reserver").innerHTML=SITE.etapes.map(e=>{
+  const ctl=e.type=="texte"?`<textarea id="c-${e.id}" placeholder="${e.placeholder||""}"></textarea>`
+    :e.type=="champ"?`<input id="c-${e.id}" autocomplete="${e.autocomplete||"on"}" placeholder="${e.placeholder||""}">`
+    :`<div id="c-${e.id}"></div>`;
+  const titre=e.type=="texte"||e.type=="champ"?`<h2><label for="c-${e.id}">${e.titre}</label></h2>`:`<h2>${e.titre}</h2>`;
+  return `<section id="e-${e.id}">${titre}${e.note?`<p class="note">${e.note}</p>`:""}${ctl}</section>`}).join("");
+
+const valeur=e=>{const v=etat[e.id];
+  if(e.type=="choix")return(e.multiple?v:v<0?[]:[v]).map(i=>e.options[i][0]+(e.options[i][1]&&/€/.test(e.options[i][1])?` (${e.options[i][1]})`:"")).join(", ");
+  if(e.type=="quantites")return e.options.map((o,i)=>v[i]?`${v[i]} × ${o[0]}`:"").filter(Boolean).join(", ");
+  if(e.type=="jour"){const j=JOURS.find(d=>+d===v);return j?texteJour(j):""}
+  return($("#c-"+e.id)?.value||"").trim()};
+// Le total, calculé pour le client à partir des prix affichés (« dès 18 € », « 4,50 € ») ; rien si aucun prix choisi
+function total(){if(SITE.total===false)return"";let t=0,des=false,n=0;const prix=x=>{const m=(x||"").match(/(\d+(?:,\d{1,2})?)\s?€/);if(m){n++;if(/dès|à partir/.test(x))des=true;return+m[1].replace(",",".")}return 0};
+  SITE.etapes.forEach(e=>{const v=etat[e.id];if(e.type=="choix")(e.multiple?v:v<0?[]:[v]).forEach(i=>t+=prix(e.options[i][1]));if(e.type=="quantites")v.forEach((q,i)=>{if(q)t+=q*prix(e.options[i][2])})});
+  return n?`<div class="l total"><b>Total</b><span>${des?"dès ":""}${t.toLocaleString("fr-FR",t%1?{minimumFractionDigits:2,maximumFractionDigits:2}:{})} €</span></div>`:""}
+function dessine(){
+  SITE.etapes.forEach(e=>{const box=$("#c-"+e.id),v=etat[e.id];
+    if(e.type=="choix"){const vis=e.options.map((o,i)=>[o,i]).filter(([o])=>dansPeriode(o[2]));
+      const ej=SITE.etapes.find(x=>x.type=="jour"),aujChoisi=ej&&etat[ej.id]===+auj;
+      const passe=o=>aujChoisi&&heureDe(o)!=null&&heureDe(o)<minutes+60; // aujourd'hui, une heure d'avance au moins
+      if(e.multiple)etat[e.id]=v.filter(i=>!passe(e.options[i]));else if(v>=0&&passe(e.options[v]))etat[e.id]=-1;
+      const liste=e.affichage=="liste"||(e.affichage!="grille"&&vis.some(([o])=>o[0].length>14));
+      box.className="choix"+(liste?" liste":"");box.style.setProperty("--n",Math.min(vis.length,3));
+      box.innerHTML=vis.map(([o,i])=>{const on=e.multiple?etat[e.id].includes(i):etat[e.id]==i;return`<button type="button" data-e="${e.id}" data-i="${i}" class="${on?"on":""}" aria-pressed="${on}"${passe(o)?" disabled":""}><span>${o[0]}</span>${o[1]?`<small>${o[1]}</small>`:""}</button>`}).join("")}
+    if(e.type=="quantites")box.innerHTML=e.options.map((o,i)=>`<div class="ligne ${v[i]?"on":""}"><div><div class="p">${o[0]}</div><div class="d">${[o[1],o[2]].filter(Boolean).join(" · ")}</div></div>
+      <div class="qte"><button type="button" data-e="${e.id}" data-i="${i}" data-d="-1" aria-label="Retirer : ${o[0]}">−</button><output class="${dernier==e.id+i?"pop":""}" aria-label="Quantité : ${o[0]}">${v[i]}</output><button type="button" data-e="${e.id}" data-i="${i}" data-d="1" aria-label="Ajouter : ${o[0]}">+</button></div></div>`).join("");
+    if(e.type=="jour"){box.className="choix jours";box.style.setProperty("--n",JOURS.length<=4?JOURS.length:3);
+      box.innerHTML=JOURS.map(d=>`<button type="button" data-e="${e.id}" data-j="${+d}" class="${+d===v?"on":""}" aria-pressed="${+d===v}"><small>${semaine(d)}</small>${date(d)}</button>`).join("")}});
+  $("#recap").innerHTML=SITE.etapes.filter(e=>!e.facultatif||valeur(e)).map(e=>`<div class="l"><b>${e.ligne}</b><span>${valeur(e)||"à choisir"}</span></div>`).join("")+total();
+  dernier=null; window.quandChange?.(etat);
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("button");if(!b)return;
+  const e=SITE.etapes.find(x=>x.id==b.dataset.e);
+  if(e){const i=+b.dataset.i,vide=etat[e.id]===-1||etat[e.id]===null;
+    if(e.type=="choix"){if(e.multiple){const a=etat[e.id];a.includes(i)?a.splice(a.indexOf(i),1):a.push(i)}else etat[e.id]=i}
+    if(e.type=="quantites"){etat[e.id][i]=Math.max(0,etat[e.id][i]+ +b.dataset.d);dernier=e.id+i}
+    if(e.type=="jour")etat[e.id]=+b.dataset.j;
+    dessine();
+    // un choix simple fait la première fois : on amène la question suivante, sans avoir à la chercher
+    if(vide&&!e.multiple&&e.type!="quantites"){const k=SITE.etapes.indexOf(e),suite=$(k+1<SITE.etapes.length?"#e-"+SITE.etapes[k+1].id:"#vous");
+      if(suite.getBoundingClientRect().top>innerHeight*.55)setTimeout(()=>suite.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"}),200)}
+    return}
+  if(b.id=="saison-bouton"){const c=SITE.saison.choisir,x=SITE.etapes.find(y=>y.id==c.etape);
+    if(x.type=="quantites")etat[x.id][c.option]=Math.max(1,etat[x.id][c.option]);else if(x.multiple){if(!etat[x.id].includes(c.option))etat[x.id].push(c.option)}else etat[x.id]=c.option;
+    dessine();$("#e-"+c.etape).scrollIntoView();return}
+  if(b.id=="retour"){document.body.classList.remove("envoye");$("#envoyer").scrollIntoView();return}
+  if(b.id=="envoyer"){dessine();const nom=$("#n").value.trim();
+    const manque=[...SITE.etapes.filter(e=>!e.facultatif&&!valeur(e)).map(e=>e.manque),!nom&&"votre nom"].filter(Boolean);
+    $("#erreur").hidden=!manque.length;
+    if(manque.length){$("#erreur").textContent="Il manque "+manque.join(", ")+".";return}
+    const lignes=SITE.etapes.filter(e=>valeur(e)).map(e=>`${e.ligne} : ${valeur(e)}`);
+    const msg=[SITE.demande,...lignes,"Au nom de : "+nom].join("\n");
+    $("#okp").textContent=lignes.map(l=>l.replace(/^[^:]+ : /,"").replace(/\.$/,"")).join(". ")+".";
+    const tel=(SITE.whatsapp||P.get("tel")||"").replace(/\D/g,"");
+    $("#whatsapp").href="https://wa.me/"+tel+"?text="+encodeURIComponent(msg);
+    // shortcut: le lien SMS s'ouvre sans numéro tant que SITE.whatsapp est vide (démo) ; à tester sur un vrai iPhone et un vrai Android.
+    $("#sms").href="sms:"+(tel?"+"+tel:"")+"?&body="+encodeURIComponent(msg);
+    document.body.classList.add("envoye");scrollTo(0,0)}
+});
+document.addEventListener("input",ev=>{if(ev.target.matches("textarea,input"))dessine()});
+
+if(SITE.saison&&dansPeriode(SITE.saison)){const s=SITE.saison;$("#saison").hidden=false;$("#saison-titre").textContent=s.titre;$("#saison-phrase").textContent=s.phrase;$("#saison-bouton").textContent=s.bouton;if(s.alt)$("#saison img").alt=s.alt}
+else $("#saison").remove();
+if(P.get("nom"))$("#n").value=P.get("nom");
+// la vidéo seulement sur ordinateur, après le chargement : sur téléphone, la photo seule (la lenteur fait fuir, recherche conversion du 08/12/2026)
+if(SITE.video&&matchMedia("(min-width:960px) and (prefers-reduced-motion:no-preference)").matches)addEventListener("load",()=>{const v=document.createElement("video");
+  Object.assign(v,{src:SITE.video,muted:true,loop:true,autoplay:true,playsInline:true,poster:"photos/accueil.webp"});v.setAttribute("aria-hidden","true");v.onerror=()=>v.remove();$(".hero .photo").prepend(v)})
+if(SITE.questions?.length)$("#questions").innerHTML="<h2>Vos questions</h2>"+SITE.questions.map(([q,r])=>`<details><summary>${q}</summary><p>${r}</p></details>`).join("");else $("#questions").remove();
+{const b=$("#barre"),vus=new Set();$("#barre-nom").textContent=SITE.nom;$("#barre-cta").textContent=$(".hero .cta").textContent;
+  // visible quand ni l'accueil ni la réservation ne sont à l'écran
+  const ob=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?vus.add(e.target):vus.delete(e.target));const m=!vus.size;b.classList.toggle("montre",m);b.inert=!m});
+  [".hero","#reserver","#vous","#envoyer"].forEach(x=>ob.observe($(x)))}
+dessine();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vu");io.unobserve(e.target)}}),{rootMargin:"0px 0px -10% 0px"});
+document.querySelectorAll("[data-rev]").forEach(el=>io.observe(el));
+</script>
+
+<script>
+/* ===== Signature : la maison en coupe. On touche la fuite, le WC, l'évier, le radiateur, la chaudière ou le ballon :
+   le problème se coche dans la liste et l'objet se colore en cuivre. La liste reste le moyen normal de choisir. ===== */
+{
+const DESSIN=`<path class="toit" d="M14 100L160 20L306 100Z"/>
+<rect class="mur" x="30" y="96" width="260" height="184"/>
+<rect class="dalle" x="30" y="184" width="260" height="6"/>
+<path class="cloison" d="M175 97V184M175 190V279"/>
+<path class="tuyau" d="M194 226H186M186 266V118H118V138M186 160H200M186 266H140"/>
+<g class="ob i1"><rect class="corps" x="48" y="138" width="16" height="24" rx="2"/><path class="corps" d="M46 162h40v4a14 12 0 0 1-14 12h-12a14 12 0 0 1-14-12z"/><rect class="corps" x="58" y="178" width="16" height="6"/></g>
+<g class="ob i0"><rect class="corps" x="116" y="138" width="4" height="10"/><path class="corps" d="M98 148h40v3a20 12 0 0 1-40 0z"/><rect class="corps" x="113" y="162" width="10" height="22"/><path class="goutte" d="M134 166c-3 4-4.5 6.5-4.5 8.5a4.5 4.5 0 0 0 9 0c0-2-1.5-4.5-4.5-8.5z"/></g>
+<g class="ob i2"><rect class="corps" x="200" y="146" width="66" height="30" rx="3"/><path class="trait" d="M209 150v22M218 150v22M227 150v22M236 150v22M245 150v22M254 150v22"/></g>
+<g class="ob i1"><rect class="corps" x="40" y="240" width="100" height="40"/><path class="trait" d="M40 248H140M90 248V280"/><rect class="corps" x="62" y="236" width="44" height="4"/><path class="trait" style="stroke-width:3" d="M96 236V222H86v5"/></g>
+<g class="ob i3"><path class="tuyau" d="M204 248v18M222 248v18"/><rect class="corps" x="194" y="200" width="38" height="48" rx="3"/><circle class="trait" cx="213" cy="214" r="5"/><rect class="trait" x="203" y="228" width="20" height="6"/></g>
+<g class="ob i2"><rect class="corps" x="250" y="196" width="34" height="80" rx="15"/><path class="trait" d="M250 214H284M250 258H284"/></g>`;
+// zones à toucher [x,y,l,h] dans la maison (320 × 300), sans chevauchement ; i = option de la liste ; haut ou bas = où se pose l'étiquette (ordinateur)
+const Z=[{i:0,r:[94,134,56,52],nom:"Fuite",pos:"haut"},{i:1,r:[38,134,52,52],nom:"WC bouché",pos:"haut",double:true},
+  {i:2,r:[194,134,78,46],nom:"Radiateur froid",pos:"haut"},{i:1,r:[34,214,112,64],nom:"Évier bouché",pos:"bas"},
+  {i:3,r:[188,194,52,66],nom:"Chaudière",pos:"bas"},{i:2,r:[244,190,46,90],nom:"Ballon",pos:"bas",double:true}];
+const Q=SITE.etapes.find(e=>e.id=="quoi"),fig=document.createElement("figure"),mq=matchMedia("(min-width:960px)"),pct=(n,t)=>(n/t*100).toFixed(2)+"%";
+fig.className="maison";
+fig.innerHTML=`<div class="plan"><svg viewBox="0 0 320 300" aria-hidden="true">${DESSIN}</svg>`
+  +Z.map(z=>{const [x,y,w,h]=z.r,o=Q.options[z.i];
+    return `<button type="button" data-e="quoi" data-i="${z.i}" style="left:${pct(x,320)};top:${pct(y,300)};width:${pct(w,320)};height:${pct(h,300)}"${z.double?' aria-hidden="true" tabindex="-1"':` aria-label="${z.nom} : ${o[0]}, ${o[1]}"`}><span class="etq" style="${z.pos=="haut"?"top:auto;bottom:calc(100% + 4px)":"top:calc(100% + 4px)"};left:0">${z.nom}</span></button>`}).join("")
+  +`</div><figcaption>Touchez ce qui ne va pas.</figcaption>`;
+const VIGN=["fuite","bouche","radiateur","chaudiere","installer"];
+window.quandChange=e=>{document.querySelectorAll("#c-quoi button").forEach(b=>b.querySelector(".vignette")||b.insertAdjacentHTML("afterbegin",`<img class="vignette" src="photos/v-${VIGN[b.dataset.i]}.webp" alt="" width="64" height="64">`));
+  Q.options.forEach((o,k)=>{const on=e.quoi===k;fig.classList.toggle("s"+k,on);fig.querySelectorAll(`[data-i="${k}"]:not([aria-hidden])`).forEach(b=>b.setAttribute("aria-pressed",on))})};
+// ordinateur : la maison prend la place de la photo quand le haut de l'accueil a défilé
+new IntersectionObserver(([e])=>document.body.classList.toggle("defile",!e.isIntersecting),{rootMargin:"-45% 0px 0px 0px"}).observe(document.querySelector(".hero .t"));
+// ordinateur : la maison reste à gauche ; téléphone : les photos de la liste suffisent, les prix arrivent plus vite
+window.place=()=>{if(mq.matches)$("#scene").append(fig);else fig.remove();quandChange(etat)};
+mq.addEventListener("change",place);place();
+// chaque titre d'étape et la maison montent à leur arrivée (le second script les observe lui-même)
+document.querySelectorAll("#reserver h2,#vous h2,.maison").forEach(el=>{el.setAttribute("data-rev","");io.observe(el)});
+// l'urgence passe par le téléphone : un lien sous le bouton, seulement quand il y a un numéro (vrai client, ou ?tel= pour un tournage)
+const num=SITE.telephone?"+33"+SITE.telephone.replace(/\D/g,"").replace(/^0/,""):(P.get("tel")||"").replace(/\D/g,"")&&"+"+P.get("tel").replace(/\D/g,"");
+if(num)$(".hero .cta").insertAdjacentHTML("afterend",`<p class="urgence">Une fuite qui inonde, plus de chauffage ? <a href="tel:${num}">Appeler</a></p>`);
+}
+</script>
+</body>
+</html>
