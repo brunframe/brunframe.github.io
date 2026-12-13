@@ -1,4 +1,4 @@
-/* BRRN — site immersif. Aucune dépendance. */
+/* BRRN Booking — site immersif. Aucune dépendance. */
 (function () {
   'use strict';
 
@@ -18,7 +18,7 @@
      Calculateur + message WhatsApp + bouton Copier (tous les modes)
   ------------------------------------------------------------------ */
   var WA = 'https://wa.me/33630835978?text=';
-  var MESSAGE = "Bonjour Andy, j'ai vu BRRN. J'aimerais la maquette gratuite de ma page d'accueil.";
+  var MESSAGE = "Bonjour Andy, j'ai vu BRRN Booking. J'aimerais la maquette gratuite de ma page d'accueil.";
   var calc = { prix: 25, n: 1, utilise: false, affiche: 1300, raf: 0, minuteur: 0 };
   var inPrix = $('#prix-presta'), inN = $('#clients'), annonce = $('#calc-live');
 
