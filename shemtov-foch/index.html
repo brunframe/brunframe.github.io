@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shemtov Foch, épicerie casher à Strasbourg</title>
+<meta name="description" content="Épicerie casher au 6 rue du Maréchal-Foch à Strasbourg. Cherchez un produit, préparez votre liste, voyez l’horaire du jour et l’heure de fermeture du vendredi.">
+
+<link rel="icon" href="photos/icone-48.png" sizes="48x48"><link rel="apple-touch-icon" href="photos/icone-180.png">
+<link rel="preload" href="polices/literata-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#ffffff">
+<script>try{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!location.hash&&!sessionStorage.getItem("shemtov-entree"))document.documentElement.classList.add("film")}catch(e){}</script>
+<link rel="canonical" href="https://brunframe.github.io/shemtov-foch/">
+<meta property="og:title" content="Shemtov Foch, épicerie casher à Strasbourg"><meta property="og:description" content="Il vous manque quelque chose ? Votre liste, l’horaire du jour et l’heure du vendredi."><meta property="og:type" content="website"><meta property="og:url" content="https://brunframe.github.io/shemtov-foch/"><meta property="og:image" content="https://brunframe.github.io/shemtov-foch/photos/partage.jpg">
+<script type="application/ld+json" id="fiche">{"@context": "https://schema.org", "@type": "GroceryStore", "name": "Shemtov Foch", "url": "https://brunframe.github.io/shemtov-foch/", "image": "https://brunframe.github.io/shemtov-foch/photos/partage.jpg", "telephone": "+33388119692", "address": {"@type": "PostalAddress", "streetAddress": "6 rue du Maréchal-Foch", "postalCode": "67000", "addressLocality": "Strasbourg", "addressCountry": "FR"}, "sameAs": ["https://www.instagram.com/shemtovfoch.fr", "https://www.facebook.com/Shemtov.Strasbourg"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "13:00"}]}</script>
+</head>
+<body>
+<div class="intro" id="intro"><img src="photos/intro.webp" alt="" width="540" height="960"><video id="film-intro" data-src="photos/intro-vol.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+<p class="intro-tete"><img src="photos/logo.webp" alt="" width="50" height="50">Shemtov Foch<button id="passer" type="button" aria-label="Passer l’entrée et voir le site">Passer</button></p></div>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<header class="haut"><a class="logo" href="#contenu"><img src="photos/logo.webp" alt="" width="50" height="50">Shemtov Foch</a>
+<nav aria-label="Menu"><a href="#preparer">Trouver</a><a href="#rayons">Les rayons</a><a href="#vendredi">Vendredi</a><a href="#venir">Venir</a></nav>
+<a class="lien" href="tel:+33388119692">Appeler</a><button class="ouvrir-liste" type="button">Ma liste <span class="nombre" hidden></span></button></header>
+<main id="contenu">
+<section class="entree" id="entree"><div class="scene">
+<div class="vitrine"><img src="photos/interieur.webp" alt="Le rayon des snacks et la caisse, à l’entrée du magasin" width="1080" height="1920" fetchpriority="high"></div>
+<div class="voile"></div>
+<div class="bienvenue"><h1>Il vous manque quelque chose ?</h1>
+<p class="phrase">On est là du dimanche au vendredi. Épicerie casher, <span style="white-space:nowrap">6 rue du Maréchal-Foch</span>, Strasbourg.</p>
+<p class="etat" id="etat" role="status">Du lundi au jeudi, 8 h – 20 h</p>
+<div class="actions"><a class="btn clair" href="#preparer">Trouver un produit</a><a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=6+Rue+du+Mar%C3%A9chal+Foch%2C+67000+Strasbourg">Y aller</a></div></div>
+</div></section>
+
+<section class="section accueillir" id="preparer"><div class="tete"><h2 class="arrive">Trois choses ou tout un panier.</h2>
+<p class="phrase arrive" style="--r:.08s">Cherchez un produit, ou partez d’une liste toute prête.</p></div>
+<form id="chercher" role="search"><label for="recherche">Qu’est-ce qu’il vous faut ?</label><input id="recherche" type="search" placeholder="Lait, œufs, poulet, vin" autocomplete="off" enterkeyhint="search"><div id="resultats" aria-live="polite"></div></form>
+<div><div class="preparations arrive" id="preparations" role="group" aria-label="Listes toutes prêtes" style="--r:.14s"><button type="button" data-p="semaine" aria-pressed="true">La semaine</button><button type="button" data-p="chabbat" aria-pressed="false">Chabbat</button><button type="button" data-p="aperitif" aria-pressed="false">Un apéritif</button><button type="button" data-p="gateau" aria-pressed="false">Un gâteau</button></div>
+<div class="prepare"><p id="prepare-phrase"></p><div class="choix" id="prepare-choix"></div><button class="btn" id="tout-prendre" type="button">Mettre dans ma liste</button></div></div>
+</section>
+
+<section class="section rayons" id="rayons"><div class="rayons-tete"><h2 class="arrive">Faites le tour des rayons.</h2><div class="fleches"><button type="button" id="avant" aria-label="Rayon précédent">←</button><button type="button" id="apres" aria-label="Rayon suivant">→</button></div></div>
+<div class="onglets" id="onglets"><button type="button">Épicerie salée</button><button type="button">Produits frais</button><button type="button">Viandes et charcuterie</button><button type="button">Poissons</button><button type="button">Surgelés</button><button type="button">Épicerie sucrée</button><button type="button">Snacks</button><button type="button">Vins et boissons</button><button type="button">Recevoir et fêtes</button></div>
+<div class="allee" id="allee" tabindex="0" role="region" aria-label="Les rayons, à faire glisser">
+<article class="rayon" data-nom="Épicerie salée"><div class="rayon-photo"><img src="photos/epicerie.webp" alt="Rayon des pâtes, épices et conserves" loading="lazy" width="940" height="940"></div>
+<h3>Épicerie salée</h3><p>Les marques Shneider’s et Avi Kosher, et les bases de la cuisine.</p><div class="choix" role="group" aria-label="Épicerie salée"><button type="button" aria-pressed="false">Pâtes</button><button type="button" aria-pressed="false">Conserves</button><button type="button" aria-pressed="false">Thon et maquereaux</button><button type="button" aria-pressed="false">Épices</button><button type="button" aria-pressed="false">Sauce tomate et pesto</button><button type="button" aria-pressed="false">Huile et vinaigre</button><button type="button" aria-pressed="false">Olives et cornichons</button><button type="button" aria-pressed="false">Sans gluten</button></div></article>
+<article class="rayon" data-nom="Produits frais"><div class="rayon-photo"><img src="photos/frais.webp" alt="Vitrine des fromages et du beurre" loading="lazy" width="940" height="940"></div>
+<h3>Produits frais</h3><p>Œufs plein air, fromages, crèmerie, et des salades pour Chabbat.</p><div class="choix" role="group" aria-label="Produits frais"><button type="button" aria-pressed="false">Fromages</button><button type="button" aria-pressed="false">Yaourts et desserts</button><button type="button" aria-pressed="false">Beurre</button><button type="button" aria-pressed="false">Lait</button><button type="button" aria-pressed="false">Œufs plein air</button><button type="button" aria-pressed="false">Pain de mie</button><button type="button" aria-pressed="false">Salades pour Chabbat</button><button type="button" aria-pressed="false">Hallot du vendredi</button></div></article>
+<article class="rayon" data-nom="Viandes et charcuterie"><div class="rayon-photo"><img src="photos/viandes.webp" alt="Vitrine de la viande fraîche et de la charcuterie" loading="lazy" width="940" height="940"></div>
+<h3>Viandes et charcuterie</h3><p>Viande fraîche Bigard et poulet Bâton Rouge chaque semaine, charcuterie Buchinger.</p><div class="choix" role="group" aria-label="Viandes et charcuterie"><button type="button" aria-pressed="false">Viande fraîche</button><button type="button" aria-pressed="false">Poulet</button><button type="button" aria-pressed="false">Rôti de dinde</button><button type="button" aria-pressed="false">Charcuterie</button><button type="button" aria-pressed="false">Bœuf surgelé</button><button type="button" aria-pressed="false">Agneau surgelé</button><button type="button" aria-pressed="false">Merguez de bœuf</button></div></article>
+<article class="rayon" data-nom="Poissons"><div class="rayon-photo"><img src="photos/poissons.webp" alt="Vitrine du saumon et des spécialités au frais" loading="lazy" width="940" height="940"></div>
+<h3>Poissons</h3><p>Au frais et au congélateur.</p><div class="choix" role="group" aria-label="Poissons"><button type="button" aria-pressed="false">Saumon fumé</button><button type="button" aria-pressed="false">Surimi</button><button type="button" aria-pressed="false">Poisson pané</button><button type="button" aria-pressed="false">Poisson surgelé</button></div></article>
+<article class="rayon" data-nom="Surgelés"><div class="rayon-photo"><img src="photos/congelateur.webp" alt="Boîtes de glaces dans le congélateur du magasin" loading="lazy" width="940" height="940"></div>
+<h3>Surgelés</h3><p>Glaces, légumes et frites Talia, pizzas, pâte feuilletée.</p><div class="choix" role="group" aria-label="Surgelés"><button type="button" aria-pressed="false">Glaces</button><button type="button" aria-pressed="false">Légumes surgelés</button><button type="button" aria-pressed="false">Frites</button><button type="button" aria-pressed="false">Pizzas</button><button type="button" aria-pressed="false">Pâte feuilletée</button></div></article>
+<article class="rayon" data-nom="Épicerie sucrée"><div class="rayon-photo"><img src="photos/sucre.webp" alt="Rayon des chocolats et pâtes à tartiner" loading="lazy" width="940" height="940"></div>
+<h3>Épicerie sucrée</h3><p>Chocolats, pâtes à tartiner, confitures et de quoi faire les gâteaux.</p><div class="choix" role="group" aria-label="Épicerie sucrée"><button type="button" aria-pressed="false">Chocolat</button><button type="button" aria-pressed="false">Pâte à tartiner</button><button type="button" aria-pressed="false">Confiture</button><button type="button" aria-pressed="false">Biscuits</button><button type="button" aria-pressed="false">Bonbons</button><button type="button" aria-pressed="false">Pour la pâtisserie</button></div></article>
+<article class="rayon" data-nom="Snacks"><div class="rayon-photo"><img src="photos/snacks.webp" alt="Rayon des Bamba, Bissli et chips" loading="lazy" width="940" height="940"></div>
+<h3>Snacks</h3><p>Bamba, Bissli, chips et biscuits salés.</p><div class="choix" role="group" aria-label="Snacks"><button type="button" aria-pressed="false">Bamba</button><button type="button" aria-pressed="false">Bissli</button><button type="button" aria-pressed="false">Chips</button><button type="button" aria-pressed="false">Crackers</button></div></article>
+<article class="rayon" data-nom="Vins et boissons"><div class="rayon-photo"><img src="photos/vins.webp" alt="Casiers de bouteilles de vin" loading="lazy" width="940" height="940"></div>
+<h3>Vins et boissons</h3><p>Vins casher rouges, blancs et rosés, sodas et une sélection de spiritueux.</p><div class="choix" role="group" aria-label="Vins et boissons"><button type="button" aria-pressed="false">Vins casher</button><button type="button" aria-pressed="false">Spiritueux</button><button type="button" aria-pressed="false">Sodas</button></div><p class="alcool">L’abus d’alcool est dangereux pour la santé, à consommer avec modération. Vente interdite aux mineurs.</p></article>
+<article class="rayon" data-nom="Recevoir et fêtes"><div class="rayon-photo"><img src="photos/fetes.webp" alt="Barquettes en aluminium et plats pour les fêtes" loading="lazy" width="940" height="940"></div>
+<h3>Recevoir et fêtes</h3><p>De quoi allumer, cuire et servir.</p><div class="choix" role="group" aria-label="Recevoir et fêtes"><button type="button" aria-pressed="false">Bougies de Chabbat</button><button type="button" aria-pressed="false">Bougies 7 jours</button><button type="button" aria-pressed="false">Barquettes en aluminium</button><button type="button" aria-pressed="false">Assiettes et couverts</button><button type="button" aria-pressed="false">Verres</button></div></article>
+</div></section>
+
+<div class="vendredi-bloc" id="vendredi"><section class="vendredi">
+<div class="vendredi-film"><img src="photos/bougies.webp" alt="Deux hallot au sésame sous un linge, à côté de deux bougies allumées" loading="lazy" width="720" height="1280"><video id="film" data-src="photos/bougies.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" onplaying="this.classList.add('joue')"></video></div>
+<div class="vendredi-texte"><h2 class="arrive" id="bande">Le vendredi, on ferme 2 h avant Chabbat.</h2>
+<div class="jours" id="jours" role="group" aria-label="Choisir un vendredi"></div>
+<div class="temps" aria-live="polite"><div><b id="ferme">17 h</b><span id="ferme-texte">Au plus tard</span></div><div><b id="bougies"></b><span>Allumage des bougies à Strasbourg</span></div></div>
+<a class="lien rappel" id="rappel" download="chabbat-shemtov-foch.ics" href="#vendredi">Me le rappeler dans mon agenda</a></div></section>
+<div class="hallot"><h3 class="arrive">Les hallot arrivent le vendredi matin.</h3><p class="phrase arrive">Un appel, et les vôtres vous attendent.</p><a class="btn clair arrive" href="tel:+33388119692">Réserver mes hallot</a><small>Image des hallot créée par IA.</small></div></div>
+
+<section class="section soin"><h2 class="arrive">Vous demandez, on s’en occupe.</h2>
+<ul><li class="arrive"><h3>Un produit précis en tête ?</h3><p>Appelez avant de venir. On vous dit s’il est en rayon : <a href="tel:+33388119692">03 88 11 96 92</a>.</p></li><li class="arrive"><h3>Des hallot pour vendredi ?</h3><p>Réservez-les par téléphone. Elles arrivent le matin, on vous les met de côté.</p></li><li class="arrive"><h3>Une poussette, un fauteuil ?</h3><p>Il y a une marche à l’entrée. On vous aide à la passer.</p></li><li class="arrive"><h3>Première fois chez nous ?</h3><p>Le magasin est ouvert à tous. Demandez, on vous guide dans les rayons.</p></li></ul>
+<div class="details"><details class="arrive"><summary>Le magasin est-il casher ?</summary><p>Oui. Il figure dans la <a href="https://cibr.fr/cacherout/ou-manger-cacher/">liste des commerces casher du Consistoire Israélite du Bas-Rhin</a>. Pour un produit précis, demandez-nous sur place.</p></details><details class="arrive"><summary>Peut-on commander ou se faire livrer ?</summary><p>Non, les courses se font au magasin. Votre liste est là pour aller plus vite une fois sur place.</p></details><details class="arrive"><summary>Pourquoi l’heure du vendredi change-t-elle ?</summary><p>Chabbat commence un peu avant le coucher du soleil. Nous fermons 2 h avant, et à 17 h au plus tard.</p></details><details class="arrive"><summary>Êtes-vous ouverts pendant les fêtes ?</summary><p>Les horaires changent ces jours-là. Appelez le <a href="tel:+33388119692">03 88 11 96 92</a> avant de venir.</p></details></div></section>
+
+<section class="section fetes"><div><h2 class="arrive">La prochaine fête, sans surprise.</h2><p class="phrase arrive">Les horaires changent ces jours-là. Un appel avant de venir : <a href="tel:+33388119692">03 88 11 96 92</a>.</p></div>
+<ol class="arrive" id="fetes"><li><b>Pessah</b><span>Du soir du 21 au 29 avril 2027</span></li></ol></section>
+
+<section class="section venir" id="venir"><h2 class="arrive">On vous attend.</h2><div class="venir-corps"><div class="arrive"><address>6 rue du Maréchal-Foch<br>67000 Strasbourg</address>
+<div class="actions"><a class="btn clair" href="https://www.google.com/maps/dir/?api=1&amp;destination=6+Rue+du+Mar%C3%A9chal+Foch%2C+67000+Strasbourg">Ouvrir l’itinéraire</a><button class="lien" id="copier" type="button">Copier l’adresse</button></div>
+<ul class="acces"><li>Bus : arrêt Palais des Fêtes, à 1 minute à pied.</li><li>Voiture : places payantes juste en face.</li><li>Téléphone : <a href="tel:+33388119692">03 88 11 96 92</a></li><li>25 décembre et 1er janvier : horaires habituels.</li><li>Paiement : carte bancaire acceptée.</li></ul></div>
+<table class="horaires arrive"><caption class="saut">Horaires d’ouverture</caption><tbody>
+<tr data-j="1"><th scope="row">Lundi</th><td>8 h – 20 h</td></tr><tr data-j="2"><th scope="row">Mardi</th><td>8 h – 20 h</td></tr><tr data-j="3"><th scope="row">Mercredi</th><td>8 h – 20 h</td></tr><tr data-j="4"><th scope="row">Jeudi</th><td>8 h – 20 h</td></tr><tr data-j="5"><th scope="row">Vendredi</th><td id=heure-vendredi>8 h – 2 h avant Chabbat</td></tr><tr data-j="6"><th scope="row">Samedi</th><td>Fermé</td></tr><tr data-j="0"><th scope="row">Dimanche</th><td>9 h 30 – 13 h</td></tr>
+</tbody></table></div></section>
+</main>
+<footer class="pied"><p class="nom" aria-hidden="true">Shemtov Foch</p>
+<div class="pied-infos"><span>6 rue du Maréchal-Foch, 67000 Strasbourg</span><a href="tel:+33388119692">03 88 11 96 92</a><a href="https://www.instagram.com/shemtovfoch.fr">Instagram</a><a href="https://www.facebook.com/Shemtov.Strasbourg">Facebook</a><a href="mentions-legales.html">Mentions légales</a><a href="confidentialite.html">Confidentialité</a></div>
+<small>SHEMTOV, SARL au capital de 3 000 €, 794 645 978 RCS Strasbourg. Entrée animée créée avec l’IA à partir de photos du magasin. Photos retouchées, non contractuelles : les produits changent selon les arrivages.</small></footer>
+<nav class="dock" aria-label="Accès rapides"><a href="#rayons"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18M6 5v4M11 5v4M16 5v4M6 12v4M11 12v4M16 12v4"/></svg>Rayons</a><button class="ouvrir-liste" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.5 8h5M9.5 12h5"/></svg>Ma liste<span class="nombre" hidden></span></button><a href="#vendredi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 2.4 2.4 3.4 0 5.4C9.600 6.400 10 5.400 12 3zM9.500 11h5v9h-5zM6 20.500h12"/></svg>Vendredi</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=6+Rue+du+Mar%C3%A9chal+Foch%2C+67000+Strasbourg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Y aller</a></nav>
+<dialog class="liste" id="liste" aria-labelledby="titre-liste"><div class="papier"><button class="fermer" id="fermer-liste" type="button">Fermer</button><h3 id="titre-liste" tabindex="-1">Ma liste</h3>
+<p id="compte"></p><p class="vide" id="vide">Elle est vide. Touchez un produit, il s’ajoute ici.</p><div id="articles"></div>
+<div id="outils" hidden><button class="btn" id="envoyer" type="button">Partager ma liste</button><div class="bas"><a class="lien" href="tel:+33388119692">Appeler le magasin</a><button class="lien" id="effacer" type="button">Tout effacer</button></div>
+<small>Elle reste sur votre appareil. Ce n’est pas une commande : les courses se font au magasin.</small></div></div></dialog>
+<p class="saut" id="annonce" role="status"></p>
+<script src="magasin.js"></script>
+</body></html>
