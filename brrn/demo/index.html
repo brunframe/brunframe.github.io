@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://brunframe.github.io/brrn/img/og.png">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="stylesheet" href="../css/site.css?v=23">
+<link rel="stylesheet" href="../css/site.css?v=24">
 <style>
 [hidden]{display:none!important}
 html[data-head="light"]{background:#FFF6E6}
@@ -47,7 +47,7 @@ body{background:var(--surface);color:var(--ink)}
 <body class="t-light">
 
 <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
-  <symbol id="mark" viewBox="0 -102 224.68 102"><path d="M0 -102h15V0h-15ZM78.93 -70h15V0h-15ZM92.93 -54C96.93 -65.8 105.13 -70.6 117.03 -70.6V-55.8C102.33 -56.4 92.93 -48.3 92.93 -31.5ZM122.81 -70h15V0h-15ZM136.81 -54C140.81 -65.8 149 -70.6 160.91 -70.6V-55.8C146.21 -56.4 136.81 -48.3 136.81 -31.5ZM166.68 -70h15V0h-15ZM180.68 -54.5C185.68 -64.12 191.79 -70 201.89 -70C215.11 -70 224.68 -58.24 224.68 -42V0H209.68V-39.2C209.68 -49.41 204.39 -56.8 197.08 -56.8C188.61 -56.8 181.68 -49.76 181.68 -39.2H180.68Z"/><path fill-rule="evenodd" d="M72 -35C72 -14.7 57.26 0 36.9 0C16.54 0 1.8 -14.7 1.8 -35C1.8 -55.3 16.54 -70 36.9 -70C57.26 -70 72 -55.3 72 -35ZM57 -35C57 -22.36 48.12 -13.2 35.85 -13.2C23.58 -13.2 14.7 -22.36 14.7 -35C14.7 -47.64 23.58 -56.8 35.85 -56.8C48.12 -56.8 57 -47.64 57 -35Z"/><path d="M35.85 -48.08V-35L45.22 -29.55" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mark" viewBox="0 0 634 256"><path d="M6 128A122 122 0 1 1 250 128A122 122 0 1 1 6 128ZM24 128A104 104 0 1 1 232 128A104 104 0 1 1 24 128Z" fill-rule="evenodd"/><g transform="translate(81.084 194.792) scale(1.32)"><path d="M0 -102h15V0h-15Z"/><path d="M72.6 -35C72.6 -14.4 57.7 .8 36.9 .8C16.1 .8 1.8 -14.4 1.8 -35C1.8 -55.6 16.1 -70.8 36.9 -70.8C57.7 -70.8 72.6 -55.6 72.6 -35ZM57 -35C57 -22.36 48.12 -13.2 35.85 -13.2C23.58 -13.2 14.7 -22.36 14.7 -35C14.7 -47.64 23.58 -56.8 35.85 -56.8C48.12 -56.8 57 -47.64 57 -35Z" fill-rule="evenodd"/></g><g transform="translate(296 204.5) scale(1.5)"><path d="M0 -102h15V0h-15Z"/><path d="M72.6 -35C72.6 -14.4 57.7 .8 36.9 .8C16.1 .8 1.8 -14.4 1.8 -35C1.8 -55.6 16.1 -70.8 36.9 -70.8C57.7 -70.8 72.6 -55.6 72.6 -35ZM57 -35C57 -22.36 48.12 -13.2 35.85 -13.2C23.58 -13.2 14.7 -22.36 14.7 -35C14.7 -47.64 23.58 -56.8 35.85 -56.8C48.12 -56.8 57 -47.64 57 -35Z" fill-rule="evenodd"/><path d="M78.93 -70h15V0h-15ZM92.93 -54C96.93 -65.8 105.13 -70.6 117.03 -70.6V-55.8C102.33 -56.4 92.93 -48.3 92.93 -31.5ZM122.81 -70h15V0h-15ZM136.81 -54C140.81 -65.8 149 -70.6 160.91 -70.6V-55.8C146.21 -56.4 136.81 -48.3 136.81 -31.5ZM166.68 -70h15V0h-15ZM180.68 -54.5C185.68 -64.62 191.79 -70.8 201.89 -70.8C215.11 -70.8 224.68 -58.24 224.68 -42V0H209.68V-39.2C209.68 -49.41 204.39 -56.8 197.08 -56.8C188.61 -56.8 181.68 -49.76 181.68 -39.2H180.68Z"/></g></symbol>
 </svg>
 
 <header class="head" style="position:absolute">
@@ -60,7 +60,7 @@ body{background:var(--surface);color:var(--ink)}
 <main class="demo wrap wrap--narrow">
   <p class="demo__tag">Projet démo, commerce fictif. Rien n’est envoyé.</p>
 
-  <p class="label" id="etape">Institut Exemple</p>
+  <p class="label" id="etape">Garage Exemple</p>
   <h1 class="display" id="question" tabindex="-1">Essayez la réservation.</h1>
   <noscript><p class="lead recap">Cette démo a besoin de JavaScript. <a href="../">Retour au site</a></p></noscript>
 
@@ -92,7 +92,7 @@ body{background:var(--surface);color:var(--ink)}
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var PRESTATIONS = [['Soin du visage', '1\u00a0h'], ['Manucure', '45\u00a0min'], ['Épilation', '30\u00a0min']];
+  var PRESTATIONS = [['Révision', '1\u00a0h'], ['Changement de pneus', '45\u00a0min'], ['Vidange', '30\u00a0min']];
   var HEURES = ['10\u00a0h', '11\u00a0h\u00a030', '14\u00a0h', '15\u00a0h\u00a030', '17\u00a0h', '18\u00a0h\u00a030'];
 
   /* Les cinq prochains jours d'ouverture, à partir de demain (fermé le dimanche et le lundi). */
@@ -118,7 +118,7 @@ body{background:var(--surface);color:var(--ink)}
     document.body.className = fini ? 't-dark' : 't-light';
     if (fini) document.documentElement.removeAttribute('data-head'); else document.documentElement.setAttribute('data-head', 'light');
     $('retour').hidden = n === 0 || fini;
-    $('etape').textContent = fini ? 'Sur le WhatsApp du commerçant' : 'Institut Exemple · ' + (n + 1) + ' sur ' + ETAPES.length;
+    $('etape').textContent = fini ? 'Sur le WhatsApp du commerçant' : 'Garage Exemple · ' + (n + 1) + ' sur ' + ETAPES.length;
     $('question').textContent = fini ? 'Il reçoit ce message.' : e.q;
     $('choix').hidden = fini || !e.options;
     $('saisie').hidden = fini || !!e.options;
