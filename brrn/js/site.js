@@ -182,7 +182,7 @@
     'entreprise strasbourg centre', 'entreprise strasbourg neudorf', 'entreprise strasbourg krutenau', 'entreprise strasbourg ouverte le samedi'
   ];
   /* Recherches récentes affichées avant la première lettre : inventées, comme le reste. */
-  var RECENTES = ['coiffeur krutenau', 'fleuriste neudorf', 'restaurant robertsau', 'boulangerie schiltigheim', 'cordonnier cronenbourg'];
+  var RECENTES = ['plombier krutenau', 'fleuriste neudorf', 'restaurant robertsau', 'boulangerie schiltigheim', 'cordonnier cronenbourg'];
   var sr = uis.search, srQ = $('.sr-q', sr), srSugg = $('.sr-sugg', sr), srKbd = $('.sr-kbd', sr);
   var pinsEl = $$('.pin', sr), fichesEl = $$('.fiche', sr), touches = {}, etatSaisie = { n: -1, pins: -1, fiches: -1 };
   var srRes = $('.sr-res', sr), srRoll = $('.sr-roll', sr), srListe = $('.sr-list', sr), rouleMax = 0, rouleFiche = 0, rouleVal = '';
