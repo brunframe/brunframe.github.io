@@ -601,7 +601,10 @@ html[data-head="light"] .head__cta{background:#5C1530;color:#FFF6E6}
 .live .scene--hero .beat.is-past .beat__in{opacity:1}
 .live #pour-qui .scene__text{padding-top:20px}
 .live #pour-qui .beat{--dwell:140}
-@media (max-width:899px){.live .hint{display:none}}
+@media (max-width:899px){
+  .live .hint{display:none}
+  .live .hero__note{margin-bottom:-36px} /* 20px de texte + 16px de marge : le téléphone garde sa place */
+}
 @media (min-width:900px){
   .live .scene--hero{position:absolute;left:0;top:0;width:50%;padding:0;background:none}
   .live .scene--hero .scene__text{width:auto;padding-left:max(40px,calc(50vw - 600px))}
