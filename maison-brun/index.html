@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Brun, des pubs vidéo pour les marques de soin</title>
+<meta name="description" content="Une photo de votre produit, quatre pubs vidéo. Pour les marques de soin, de parfum et d’hygiène. Faites avec l’IA, sans tournage. L’essai : 290 €.">
+<meta name="theme-color" content="#E4E4E1">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/tube.jpg">
+<style>
+:root{--bg:#E4E4E1;--surface:#D5D4D0;--ink:#17110D;--muted:#544C46;--accent:#7C3609;--papier:#F1EFE9;
+--small:clamp(.875rem,.85rem + .1vw,.9375rem);--body:clamp(1.0625rem,1rem + .25vw,1.1875rem);--lead:clamp(1.3125rem,1.1rem + .8vw,1.75rem);--head:clamp(2.125rem,1.35rem + 3.3vw,4.25rem);
+--m:20px;--g:8px;--sec:clamp(96px,13vw,200px);--sort:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 var(--body)/1.5 "Bricolage Grotesque",system-ui,sans-serif;font-optical-sizing:auto}
+img,video{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.champ :focus-visible{outline-color:var(--papier)}
+h1,h2{font-weight:600;letter-spacing:-.04em;line-height:.95;text-wrap:balance}
+h1{font-size:min(10.8vw,6rem)}
+h2{font-size:var(--head)}
+.lead{font-size:var(--lead);line-height:1.35;letter-spacing:-.01em;max-width:32ch;text-wrap:pretty}
+.petit{font-size:var(--small);color:var(--muted);line-height:1.4}
+section{padding:var(--sec) var(--m) 0}
+.btn{display:inline-block;background:var(--accent);color:#fff;font:500 var(--body)/1 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:none;padding:19px 24px 20px;transition:background .2s,transform .2s var(--sort)}
+.btn:hover{background:var(--ink)}.btn:active{transform:scale(.97)}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:14px var(--m)}
+.marque{display:flex;align-items:center;gap:9px;font-weight:600;font-size:1.25rem;letter-spacing:-.03em;text-decoration:none}
+.marque img{width:34px;height:34px}
+nav{display:flex;gap:22px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+
+.haut{padding-top:14px}
+.haut .lead{margin:18px 0 22px}
+.quatre{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:28px}
+.film{position:relative;overflow:hidden;background:var(--surface);aspect-ratio:9/16;display:block;width:100%;padding:0;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.film video{width:100%;height:100%;object-fit:cover}
+.son{position:absolute;right:10px;bottom:10px;background:var(--papier);color:var(--ink);font-size:var(--small);font-weight:500;line-height:1;padding:9px 11px 10px;transition:background .2s,color .2s}
+.film:hover .son,.film[aria-pressed=true] .son{background:var(--ink);color:var(--papier)}
+@media (prefers-reduced-motion:no-preference){
+.js .vient{opacity:0;transform:translateY(28px);transition:opacity .6s var(--sort),transform .8s var(--sort);transition-delay:calc(var(--r,0)*80ms)}
+.js .vient.la{opacity:1;transform:none}
+}
+
+/* l'ouverture : l'image bouge sous le pouce, reçoit ses mots, puis prend sa place parmi les quatre pubs. --p va de 0 à 1 au défilement */
+.ouv{display:none}
+.scene .haut{--p:0;height:330vh;padding:0}
+.scene .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;display:flex;flex-direction:column;padding:16px var(--m) 20px;padding-bottom:calc(100lvh - 100svh + 20px)}
+.scene .ouv{display:block;position:absolute;z-index:3;margin:0;pointer-events:none}
+.scene canvas.ouv{inset:0;width:100%;height:100%;z-index:2;background:url(img/tube.jpg) 50% 53%/cover;opacity:calc((1 - var(--p))*16)}
+.scene .accroche{left:var(--m);right:var(--m);top:22px;bottom:calc(100lvh - 100svh + 140px);display:flex;flex-direction:column;justify-content:space-between;font-size:min(12vw,6rem);font-weight:600;letter-spacing:-.045em;line-height:.95;opacity:calc(1.4 - var(--p)*16)}
+.accroche span+span{white-space:nowrap}
+.suite{left:var(--m);right:var(--m);bottom:calc(100lvh - 100svh + 80px);font-size:var(--body);line-height:1.25;letter-spacing:-.01em;opacity:calc(1.4 - var(--p)*16)}
+.suite small{display:block;font-size:var(--small);letter-spacing:0;margin-top:8px}
+.pas{left:var(--m);bottom:calc(100lvh - 100svh + 28px);background:var(--papier);padding:9px 13px 12px;font-size:1.875rem;font-weight:600;letter-spacing:-.035em;line-height:1;opacity:min((var(--p) - .13)*30,(.37 - var(--p))*30)}
+.mots{opacity:min((var(--p) - .4)*30,(.63 - var(--p))*30)}
+.scene .haut h1,.scene .dire{opacity:calc((var(--p) - .7)*12)}
+.scene .bas{flex:1;display:flex;flex-direction:column;min-height:0}
+.scene .quatre{flex:1;min-height:0;margin-top:20px;grid-template-rows:1fr 1fr}
+.scene .quatre .film{aspect-ratio:auto;height:100%;min-height:0}
+.scene .quatre video{object-position:50% 16%}
+.scene .quatre .film{opacity:calc((var(--p) - var(--d,.82))*20)}
+.scene .quatre .film:nth-child(2){--d:.7}.scene .quatre .film:nth-child(3){--d:.72}.scene .quatre .film:nth-child(4){--d:.74}
+.scene .son{transition:opacity .2s}.scene .haut:not(.pret) .son{opacity:0}
+.scene .haut:not(.pret) :is(a,button){pointer-events:none}
+@media (max-width:899px) and (max-height:720px){.scene .accroche{justify-content:flex-start}}
+@media (max-width:899px) and (max-height:640px){.scene .haut .lead{display:none}.scene .bas{margin-top:18px}}
+
+.champ{background:var(--accent);color:var(--papier);margin-top:var(--sec);padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px)}
+.champ .petit{color:var(--papier)}
+.champ .lead{margin-top:22px}
+.meme{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);margin-top:44px}
+.meme img{aspect-ratio:3/4;object-fit:cover;object-position:50% 25%}
+.champ .petit{margin-top:12px}
+
+.releve .lead{margin-top:20px}.releve .lead+p{margin-top:18px;max-width:44ch}
+.releve figure{margin:44px 0 0}.releve svg{display:block;width:100%;height:auto;overflow:visible}
+.releve path{fill:none;stroke:var(--accent);stroke-width:13;stroke-linecap:round}.releve .use{stroke:#A9A7A1}
+.releve circle{fill:var(--ink)}.releve text{font-size:34px;font-weight:500;letter-spacing:-.02em;fill:var(--muted)}.releve .fort{fill:var(--accent);font-weight:600}
+.releve figcaption{margin-top:14px}
+.scene .releve path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset .6s cubic-bezier(.3,0,.2,1) calc(var(--i,0)*.35s)}
+.scene .releve circle{opacity:0;transition:opacity .2s calc(var(--i)*.35s)}
+.scene .releve .la path{stroke-dashoffset:0}.scene .releve .la circle{opacity:1}
+
+.idee .film{margin-top:36px}
+.idee .lead{margin-top:20px}
+.face table{table-layout:fixed}
+.face thead th{font-size:var(--body);font-weight:500;padding:0 12px 12px}.face thead th:last-child{color:var(--accent)}
+.face td{font-size:var(--body);line-height:1.3;padding:18px 12px 19px;color:var(--muted)}
+.face td:last-child{color:var(--ink);font-weight:600}
+
+.paires{display:grid;gap:44px;margin-top:36px}
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.paire>img{aspect-ratio:9/16;object-fit:cover}
+.paire p{grid-column:1/-1;margin-top:4px;font-weight:500}
+.demos .lead,.visages .lead,.etapes .lead,.promesse .lead{margin-top:20px}
+
+.visages .duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);margin-top:36px}
+.visages .duo img{aspect-ratio:9/16;object-fit:cover}
+
+.etapes>img{margin-top:36px;aspect-ratio:4/5;object-fit:cover;object-position:50% 60%}
+.etapes ol{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:26px}
+.etapes li{font-size:var(--lead);line-height:1.3;letter-spacing:-.01em;max-width:26ch}
+
+table{width:100%;border-collapse:collapse;margin-top:36px;text-align:left}
+th,td{padding:16px 10px 17px;vertical-align:top;font-weight:400;font-size:var(--body);line-height:1.3}
+tbody tr:nth-child(odd){background:var(--surface)}
+thead th{font-size:var(--lead);font-weight:600;letter-spacing:-.02em;line-height:1.1;padding-bottom:24px}
+.cases{display:grid;gap:var(--g);margin-top:36px}
+.case{background:var(--surface);padding:26px 20px 24px;display:flex;flex-direction:column}
+.case h3{font-size:var(--lead);font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.case b{display:block;font-size:clamp(4.5rem,9vw,8.5rem);letter-spacing:-.05em;line-height:.9;margin-bottom:14px;white-space:nowrap}
+.case ul{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:16px;align-content:start;flex:1}
+.case li{line-height:1.4;max-width:44ch}.case strong{font-weight:600}
+.case .btn{align-self:start}
+.plein{background:var(--accent);color:var(--papier)}.plein .btn{background:var(--papier);color:var(--ink)}.plein .btn:hover{background:var(--ink);color:var(--papier)}
+
+.promesse ul{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:22px}
+.promesse li{font-size:var(--lead);line-height:1.3;letter-spacing:-.01em;max-width:26ch}
+.promesse img{margin-top:40px;aspect-ratio:4/5;object-fit:cover}
+
+.questions div{margin-top:32px}
+.questions p{break-inside:avoid;margin-bottom:22px;max-width:62ch}
+.questions strong{font-weight:600}
+
+.fin{padding-bottom:var(--sec)}
+.fin .lead{margin:20px 0 28px}
+footer{background:var(--ink);color:var(--papier);padding:clamp(48px,7vw,96px) var(--m) 28px}
+footer .nom{font-size:clamp(3.4rem,15.6vw,15rem);font-weight:600;letter-spacing:-.05em;line-height:.85;white-space:nowrap}
+footer .petit{color:var(--papier);display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:40px}
+
+@media (min-width:900px){
+:root{--m:28px}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+h1{font-size:min(8vw,11rem)}
+.haut{padding-top:20px}
+.haut .bas{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);margin-top:36px}
+.haut .dire{grid-column:1/4;padding-right:16px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between}
+.haut .lead{margin:0}
+.quatre{grid-column:4/13;grid-template-columns:repeat(4,1fr);margin:0}
+.scene .stage{padding-top:20px}
+.scene .stage{justify-content:center}
+.scene .haut .bas{flex:none;display:grid;margin-top:32px}
+.scene .quatre{margin:0;grid-template-rows:auto}
+.scene .quatre .film{aspect-ratio:9/16;height:auto;max-height:calc(100svh - 200px)}
+.scene .accroche{top:50%;bottom:auto;translate:0 -50%;flex-direction:row;font-size:6.4vw}
+.accroche span+span{width:min-content;white-space:normal}
+.accroche span{width:31%}
+.suite{right:auto;width:31%;bottom:calc(100lvh - 100svh + 110px);font-size:var(--lead)}
+.pas{background:none;padding:0;bottom:auto;top:50%;translate:0 -50%;width:28%;font-size:5.4vw;line-height:.95}
+.champ .texte{grid-column:1/7}.champ .sheet{grid-column:7/13}
+.meme{grid-template-columns:repeat(6,1fr);margin-top:6px}
+.idee .film{grid-column:1/6;grid-row:1;margin:0}
+.idee .texte{grid-column:7/13;grid-row:1;align-self:end}
+.releve .texte{grid-column:1/6}.releve figure{grid-column:7/13;margin:0;align-self:center}.releve text{font-size:25px}
+.face table{margin-top:56px}.face td,.face thead th{font-size:var(--lead);padding-left:20px;padding-right:40px}
+.paires{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
+.demos .tete{display:flex;justify-content:space-between;align-items:end;gap:40px}
+.visages .texte{grid-column:1/6;display:flex;flex-direction:column;justify-content:space-between}
+.visages .duo{grid-column:6/13;margin:0}
+.etapes>img{aspect-ratio:21/9;margin-top:56px}
+.etapes ol{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+th,td{padding:22px 20px 23px;font-size:var(--lead)}
+
+.cases{grid-template-columns:7fr 5fr;margin-top:56px}.case{padding:40px 32px 36px}.plein ul{grid-template-columns:1fr 1fr;gap:24px 32px}
+.promesse .texte{grid-column:1/8;display:flex;flex-direction:column;justify-content:space-between}
+.promesse img{grid-column:9/13;margin:0;aspect-ratio:4/5}
+.questions h2{grid-column:1/5}.questions div{grid-column:5/13;margin:6px 0 0;columns:2;column-gap:56px}
+.fin h2{font-size:clamp(4rem,8.4vw,9rem)}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('scene')</script>
+<header>
+  <a class="marque" href="#haut"><img src="img/logo.svg" alt="" width="34" height="34">Maison Brun</a>
+  <nav aria-label="Pages"><a href="#demos">Démos</a><a href="#prix">Prix</a></nav>
+</header>
+
+<main>
+<section class="haut" id="haut">
+  <div class="stage">
+  <canvas class="ouv" aria-hidden="true"></canvas>
+  <p class="ouv accroche"><span>Votre pub vend&nbsp;moins&nbsp;?</span> <span>En&nbsp;voici quatre.</span></p>
+  <p class="ouv suite">Descendez, vous allez voir. <small>Image créée par IA, projet démo.</small></p>
+  <p class="ouv pas">Je la fais bouger.</p>
+  <p class="ouv pas mots">J’écris les mots.</p>
+  <h1>Une photo, quatre&nbsp;pubs&nbsp;vidéo.</h1>
+  <div class="bas">
+    <div class="dire">
+      <p class="lead">Envoyez la photo de votre crème, parfum ou déodorant. Je fais le reste avec l’IA, sans tournage.</p>
+      <a class="btn" data-ecrire="essai" href="#ecrire">Tester 4 vidéos, 290 €</a>
+    </div>
+    <div class="quatre">
+      <button class="film" type="button" aria-pressed="false" aria-label="Écouter le premier début : le tube seul"><video src="v/debut-4.mp4" poster="v/debut-4.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button>
+      <button class="film" type="button" aria-pressed="false" aria-label="Écouter le deuxième début : la crème sur une main"><video src="v/debut-3.mp4" poster="v/debut-3.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button>
+      <button class="film" type="button" aria-pressed="false" aria-label="Écouter le troisième début : une femme étale la crème"><video src="v/debut-2.mp4" poster="v/debut-2.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button>
+      <button class="film" type="button" aria-pressed="false" aria-label="Écouter le quatrième début : un homme présente la crème"><video src="v/debut-1.mp4" poster="v/debut-1.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="champ">
+  <div class="g">
+    <div class="texte">
+      <h2 class="vient">Tout le monde l’a déjà&nbsp;vue.</h2>
+      <p class="lead vient" style="--r:1">Alors les gens passent. En refaire une, c’est un tournage, un modèle, des semaines. Du coup, la même continue de tourner.</p>
+    </div>
+    <div class="sheet">
+      <div class="meme" id="meme"><img src="img/pub.jpg" alt="La même pub, encore et encore" width="360" height="640" loading="lazy"></div>
+      <p class="petit">La même pub, vue douze fois. Image créée par IA, projet démo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="releve g" id="releve">
+  <div class="texte">
+    <h2 class="vient">La suivante est déjà&nbsp;prête.</h2>
+    <p class="lead vient" style="--r:1">Chaque lundi, je lis vos chiffres et je vous livre quatre nouvelles vidéos. Quatre autres attendent de côté. Dès que votre pub fatigue, je vous préviens, et la remplaçante part.</p>
+    <p class="vient" style="--r:2">C’est compris dans le mois. J’ai un accès en lecture seule, et vous le coupez quand vous voulez.</p>
+  </div>
+  <figure class="vient">
+    <svg viewBox="0 0 800 470" role="img" aria-label="Votre pub monte puis retombe. Avant qu’elle retombe, une nouvelle pub prend le relais, puis une autre.">
+      <path class="use" pathLength="1" d="M20 300C70 130 120 96 176 96C262 96 288 330 410 392"/>
+      <path pathLength="1" style="--i:1" d="M226 300C270 130 316 96 368 96C448 96 470 330 592 392"/>
+      <path pathLength="1" style="--i:2" d="M418 300C462 130 508 96 560 96C636 96 652 250 700 318"/>
+      <path pathLength="1" style="--i:3" d="M606 300C650 130 696 96 780 92"/>
+      <circle cx="226" cy="300" r="11" style="--i:1"/><circle cx="418" cy="300" r="11" style="--i:2"/><circle cx="606" cy="300" r="11" style="--i:3"/>
+      <text x="20" y="352">Votre pub</text><text class="fort" x="780" y="54" text-anchor="end">La relève</text>
+    </svg>
+    <figcaption class="petit">Un dessin pour comprendre, pas des résultats.</figcaption>
+  </figure>
+</section>
+
+<section class="face">
+  <h2 class="vient">Ce que ça change pour vous.</h2>
+  <table>
+    <thead><tr><th scope="col">Aujourd’hui</th><th scope="col">Avec Maison Brun</th></tr></thead>
+    <tbody>
+      <tr><td>Votre pub lâche, et vous le voyez trop tard.</td><td>Je vous préviens, et la suivante est prête.</td></tr>
+      <tr><td>Vous misez tout sur une seule pub.</td><td>Vous en testez quatre, et vous gardez la meilleure.</td></tr>
+      <tr><td>Vous payez un studio, un modèle, une équipe.</td><td>Vous payez 72,50&nbsp;€ la&nbsp;vidéo.</td></tr>
+      <tr><td>Vous payez, et vous découvrez après.</td><td>Vous regardez vos vidéos, et vous payez après.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="idee g">
+  <div class="texte">
+    <h2 class="vient">Une idée, quatre débuts.</h2>
+    <p class="lead vient" style="--r:1">Je garde la même idée et je change les premières secondes. Vous diffusez les quatre, et vous gardez celle qui marche le mieux.</p>
+  </div>
+  <button class="film vient" type="button" aria-pressed="false" aria-label="Écouter la vidéo : une idée, quatre débuts"><video src="v/debuts.mp4" poster="v/debuts.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button>
+</section>
+
+<section class="demos" id="demos">
+  <div class="tete"><h2 class="vient">Trois photos, trois pubs.</h2>
+  <p class="lead vient" style="--r:1">À gauche, la photo de départ. À droite, la pub. Les trois marques sont inventées.</p></div>
+  <div class="paires">
+    <div class="paire vient"><img src="img/tube.jpg" alt="La photo de départ : un tube de crème pour les mains sur une pierre" width="1080" height="1920" loading="lazy"><button class="film" type="button" aria-pressed="false" aria-label="Écouter la pub de la crème"><video src="v/creme.mp4" poster="v/creme.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button><p>Crème mains, projet démo</p></div>
+    <div class="paire vient" style="--r:1"><img src="img/brume.jpg" alt="La photo de départ : un flacon de brume parfumée, une figue et des fleurs d’oranger" width="720" height="1280" loading="lazy"><button class="film" type="button" aria-pressed="false" aria-label="Écouter la pub de la brume"><video src="v/brume.mp4" poster="v/brume.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button><p>Brume parfumée, projet démo</p></div>
+    <div class="paire vient" style="--r:2"><img src="img/deo.jpg" alt="La photo de départ : un déodorant solide au bord d’un lavabo" width="720" height="1280" loading="lazy"><button class="film" type="button" aria-pressed="false" aria-label="Écouter la pub du déodorant"><video src="v/deo.mp4" poster="v/deo.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button><p>Déodorant solide, projet démo</p></div>
+  </div>
+</section>
+
+<section class="visages g">
+  <div class="texte">
+    <h2 class="vient">Ils n’existent pas. Votre produit, si.</h2>
+    <p class="lead vient" style="--r:1">Ces deux visages sont créés par l’IA, et c’est écrit sur chaque vidéo. Votre flacon, lui, reste votre flacon.</p>
+  </div>
+  <div class="duo">
+    <button class="film vient" type="button" aria-pressed="false" aria-label="Écouter la vidéo : je n’existe pas"><video src="v/elle.mp4" poster="v/elle.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button>
+    <img class="vient" style="--r:1" src="img/lui.jpg" alt="Le visage masculin de Maison Brun, créé par IA" width="900" height="1600" loading="lazy">
+  </div>
+</section>
+
+<section class="etapes">
+  <h2 class="vient">Vous envoyez, je fabrique.</h2>
+  <img class="vient" src="img/gamme.jpg" alt="Trois produits de démonstration posés côte à côte : un tube, un flacon, un stick" width="1600" height="2002" loading="lazy">
+  <ol>
+    <li class="vient">Vous envoyez les photos de votre produit et le lien de votre site. Je regarde votre marque de près.</li>
+    <li class="vient" style="--r:1">Je vous écris l’idée, les quatre débuts, et la date de livraison. Rien ne se fabrique sans votre oui.</li>
+    <li class="vient" style="--r:2">Vous regardez les quatre vidéos finies. Elles vous plaisent&nbsp;? Vous réglez, et je vous les envoie.</li>
+  </ol>
+</section>
+
+<section class="prix" id="prix">
+  <h2 class="vient">Le prix, et tout ce qu’il&nbsp;y&nbsp;a&nbsp;dedans.</h2>
+  <div class="cases">
+    <div class="case plein">
+      <h3><b>290 €</b> L’essai, une fois : 4&nbsp;vidéos</h3>
+      <ul>
+        <li><strong>Vous voyez avant de payer.</strong> Je vous montre les quatre vidéos finies, avec un filigrane. Vous réglez si elles vous plaisent.</li>
+        <li><strong>L’audit de votre marque.</strong> Avant d’écrire, je lis votre site, vos pubs en ligne et vos avis. Je reprends les mots de vos clients.</li>
+        <li><strong>Une idée, quatre débuts.</strong> Écrits pour vous. Rien ne se fabrique sans votre oui.</li>
+        <li><strong>Quatre vidéos verticales.</strong> La voix et les textes en français, la mention « images virtuelles » déjà posée.</li>
+        <li><strong>Une date écrite.</strong> Vous savez quel jour vos vidéos arrivent avant de dire oui.</li>
+        <li><strong>Les retouches.</strong> Vous dites ce qui cloche, je reprends. Une série est comprise.</li>
+        <li><strong>Votre étiquette, vérifiée.</strong> Je compare chaque vidéo à votre photo. Si ça a bougé, je refais.</li>
+        <li><strong>Chaque phrase avec sa preuve.</strong> Une page avec ce que dit la vidéo, et ce qui le prouve en face. Vous la gardez en cas de contrôle.</li>
+      </ul>
+      <a class="btn" data-ecrire="essai" href="#ecrire">Tester 4 vidéos, 290 €</a>
+    </div>
+    <div class="case">
+      <h3><b>990 €</b> Le mois : 20&nbsp;vidéos</h3>
+      <ul>
+        <li><strong>La relève.</strong> Vos chiffres lus chaque lundi, quatre vidéos livrées, quatre d’avance.</li>
+        <li><strong>Moins bien que la vôtre&nbsp;? Je refais.</strong> Si les quatre débuts font moins bien que votre pub actuelle, je refais une idée entière sans la facturer.</li>
+        <li><strong>Un visage rien qu’à vous.</strong> Créé pour votre marque, jamais prêté à une autre. Ou votre produit tout seul, si vous préférez.</li>
+        <li><strong>Vingt minutes au téléphone</strong> chaque mois, pour décider de la suite ensemble.</li>
+        <li><strong>Et tout ce qu’il y a dans l’essai,</strong> cinq fois. Ça fait 49,50&nbsp;€ la vidéo. Vous réglez quand les quatre premières vous plaisent, et vous arrêtez quand vous voulez.</li>
+      </ul>
+      <a class="btn clair" data-ecrire="mois" href="#ecrire">Parler du mois</a>
+    </div>
+  </div>
+</section>
+
+<section class="promesse g">
+  <div class="texte">
+    <div><h2 class="vient">Je ne vous promets pas de&nbsp;ventes.</h2>
+    <p class="lead vient" style="--r:1">Personne ne peut. Voilà ce que je vous promets.</p></div>
+    <ul>
+      <li class="vient">Aucun faux avis. Un visage créé par IA n’a rien essayé.</li>
+      <li class="vient" style="--r:1">Aucune phrase que votre produit ne peut pas prouver.</li>
+      <li class="vient" style="--r:2">Aucune étiquette déformée. Si elle bouge, je refais.</li>
+    </ul>
+  </div>
+  <img class="vient" src="img/mains.jpg" alt="Deux mains qui étalent une crème, image créée par IA" width="1000" height="1778" loading="lazy">
+</section>
+
+<section class="questions g" id="questions">
+  <h2 class="vient">Vos questions.</h2>
+  <div>
+    <p><strong>Est-ce que ça se voit que c’est de l’IA ?</strong> Regardez les démos et jugez. De toute façon, c’est toujours écrit sur l’image.</p>
+    <p><strong>Mon flacon va changer ?</strong> Non. Je compare chaque vidéo à votre photo : l’étiquette, le bouchon, la couleur. Si quelque chose a bougé, je refais.</p>
+    <p><strong>Et si ça ne me plaît pas ?</strong> Vous me dites ce qui cloche et je reprends. Si ça ne vous va toujours pas, vous ne payez pas l’essai.</p>
+    <p><strong>Je peux dire que ma crème répare la peau ?</strong> Seulement si vous pouvez le prouver. Sinon, je montre la texture, le geste, le format.</p>
+    <p><strong>Vous lancez les pubs à ma place ?</strong> Non. Vous gardez votre compte et votre budget. Avec le mois, je lis vos chiffres, c’est tout. Je ne peux rien toucher.</p>
+    <p><strong>« Moins bien que ma pub », ça se mesure comment ?</strong> Même budget, même public, sept jours. On compare ce que coûte un achat. Si les quatre perdent, je refais une idée, une fois par mois.</p>
+    <p><strong>Le mois, c’est pour qui ?</strong> Pour une marque qui fait déjà de la pub toutes les semaines. Si votre budget est trop petit pour tester quatre vidéos par lundi, je vous le dis, et vous restez à l’essai.</p>
+    <p><strong>Je peux arrêter le mois ?</strong> Oui. Vous prévenez avant le mois suivant, et c’est fini.</p>
+  </div>
+</section>
+
+<section class="fin" id="ecrire">
+  <h2 class="vient">Envoyez-moi votre produit.</h2>
+  <p class="lead vient" style="--r:1">Je m’appelle Andy Brun, je suis à Strasbourg. C’est moi qui fabrique, et c’est moi qui réponds.</p>
+  <a class="btn" data-ecrire="essai" href="#ecrire">Écrire sur WhatsApp</a>
+</section>
+</main>
+
+<footer>
+  <p class="nom">Maison Brun</p>
+  <p class="petit"><span>Strasbourg</span><a href="#questions">Questions</a><span>Personnages et images de cette page créés par IA</span><a href="mentions-legales.html">Mentions légales</a></p>
+</footer>
+
+<script>
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches
+// le numéro d'Andy, déjà public sur ses autres sites
+document.querySelectorAll('[data-ecrire]').forEach(a => a.href = 'https://wa.me/33630835978?text=' + encodeURIComponent(a.dataset.ecrire === 'mois' ? 'Bonjour, je voudrais parler des 20 vidéos par mois. Voici ma marque : ' : 'Bonjour, je voudrais tester 4 vidéos pour ma marque. Voici mon produit : '))
+const meme = document.getElementById('meme'); for (let i = 1; i < 12; i++) { const c = meme.firstElementChild.cloneNode(); c.alt = ''; c.style.opacity = 1 - i * .08; meme.append(c) }
+const films = [...document.querySelectorAll('.film')]
+const dire = (f, on) => { f.setAttribute('aria-pressed', on); f.querySelector('.son').textContent = on ? 'Couper' : 'Écouter'; f.querySelector('video').muted = !on }
+films.forEach(f => f.addEventListener('click', () => {
+  const on = f.getAttribute('aria-pressed') !== 'true', v = f.querySelector('video')
+  films.forEach(o => o !== f && dire(o, false)); dire(f, on)
+  if (on) { v.currentTime = 0; v.play() } else if (calme) v.pause()
+}))
+// une vidéo ne se lit que si on la voit
+const lit = new IntersectionObserver(l => l.forEach(({ target: f, isIntersecting }) => { const v = f.querySelector('video'); if (isIntersecting && !calme) v.play().catch(() => {}); else if (!isIntersecting) { v.pause(); dire(f, false) } }), { threshold: .25 })
+films.forEach(f => calme || !f.closest('.haut') ? lit.observe(f) : 0)
+const entre = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('la'); entre.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' })
+document.querySelectorAll('.vient').forEach(e => entre.observe(e))
+
+// l'ouverture
+if (!calme) {
+  const haut = document.getElementById('haut'), stage = haut.querySelector('.stage'), toile = haut.querySelector('canvas'), x = toile.getContext('2d')
+  const tuiles = [...haut.querySelectorAll('.film')], N = 43, vues = []
+  const photo = new Image(); photo.onload = () => lance(); photo.src = innerWidth < 900 ? 'img/tube.jpg' : 'img/tube-l.webp'
+  // une image sur huit d'abord : le mouvement existe tout de suite, il s'affine ensuite
+  const ordre = [...Array(N).keys()].sort((a, b) => (a % 8 > 0) - (b % 8 > 0) || (a % 2) - (b % 2) || a - b)
+  const charge = () => { const i = ordre.shift(); if (i === undefined) return; const v = new Image(); v.onload = () => { vues[i] = v; lance(); charge() }; v.onerror = charge; v.src = `o/${String(i + 1).padStart(2, '0')}.webp` }
+  for (let k = 0; k < 6; k++) charge()
+  const entre2 = (p, a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t) }
+  const mele = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t)
+  let L, H, tel, plein, debout, place, but = 0, p = 0, avant = 0, tourne = false, joue = false
+  const mesure = () => {
+    const s = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio, 2)
+    L = s.width; H = s.height; toile.width = L * d; toile.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); x.imageSmoothingQuality = 'high'
+    const pos = e => { let l = 0, t = 0; for (let n = e; n !== stage; n = n.offsetParent) { l += n.offsetLeft; t += n.offsetTop } return [l, t, e.offsetWidth, e.offsetHeight] }
+    place = pos(tuiles[0])
+    plein = [0, 0, L, H]; tel = L < 900
+    const vu = H - parseFloat(getComputedStyle(stage).paddingBottom) + 20, h = tel ? Math.min((L - 40) * 16 / 9, vu - 118) : vu - 56, w = h * 9 / 16
+    debout = [(L - w) / 2, tel ? (vu - 98 - h) / 2 + 6 : 28, w, h]
+    vise(); lance()
+  }
+  const vise = () => { const b = haut.getBoundingClientRect(); but = Math.min(1, Math.max(0, -b.top / (b.height - H))) }
+  // pose l'image dans le cadre ; le tube (tx, ty dans l'image) reste au même endroit d'une image à l'autre
+  const pose = (im, [l, t, w, h], z, tx, ty, a) => {
+    const e = Math.max(w / im.width, h / im.height) * z, sw = w / e, sh = h / e
+    x.globalAlpha = a; x.drawImage(im, Math.min(im.width - sw, Math.max(0, tx * im.width - sw / 2)), Math.min(im.height - sh, Math.max(0, ty * im.height - sh * .53)), sw, sh, l, t, w, h)
+  }
+  const proche = i => { for (let k = 0; k < N; k++) { if (vues[i - k]) return vues[i - k]; if (vues[i + k]) return vues[i + k] } }
+  const dessine = () => {
+    const r = mele(mele(plein, debout, tel ? entre2(p, .27, .42) : entre2(p, .03, .28)), place, entre2(p, .64, .84))
+    x.clearRect(0, 0, L, H)
+    const f = Math.min(1, Math.max(0, (p - .07) / .6)) * (N - 1), i = Math.floor(f), k = f / (N - 1), reveil = entre2(p, .05, .13), v = proche(i)
+    if (reveil < 1 || !v) pose(photo, r, 1, .501, .527, 1)
+    if (v && reveil) { const z = 1.1 - .1 * entre2(p, .13, .45), tx = .521 - .014 * k, ty = .484 + .032 * k; pose(v, r, z, tx, ty, reveil); if (reveil === 1 && vues[i] && vues[i + 1]) pose(vues[i + 1], r, z, tx, ty, f - i) }
+    haut.style.setProperty('--p', p.toFixed(4)); haut.classList.toggle('pret', p > .85)
+    if (joue !== p > .5) { joue = !joue; tuiles.forEach(t => { if (joue) lit.observe(t); else { lit.unobserve(t); t.querySelector('video').pause(); dire(t, false) } }) }
+  }
+  const pas = t => { const d = Math.min(64, t - avant); avant = t; p += (but - p) * (1 - Math.exp(-d / 80)); if (Math.abs(but - p) < .0004) p = but; dessine(); if (p !== but) requestAnimationFrame(pas); else tourne = false }
+  const lance = () => { if (!photo.complete || !photo.width || !plein) return; toile.style.background = 'none'; if (!tourne) { tourne = true; avant = performance.now(); requestAnimationFrame(pas) } }
+  addEventListener('scroll', () => { vise(); lance() }, { passive: true }); addEventListener('resize', mesure); document.fonts.ready.then(mesure); mesure()
+  // au clavier, on arrive directement sur les quatre pubs
+  haut.addEventListener('focusin', () => { if (but < .9) scrollTo({ top: haut.offsetTop + haut.offsetHeight - H, behavior: 'instant' }) })
+}
+</script>
+</body>
+</html>
