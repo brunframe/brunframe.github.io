@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maison Brun, des pubs vidéo pour les marques de soin</title>
-<meta name="description" content="Une photo de votre produit, quatre pubs vidéo. Pour les marques de soin, de parfum et d’hygiène. Faites avec l’IA, sans tournage. L’essai : 290 €.">
+<title>Maison Brun, agence de contenu pour les marques</title>
+<meta name="description" content="Votre produit est bon, mais les gens ne savent pas pourquoi ? Réels, carrousels et stories pour votre marque, faits avec vos photos et l’IA. À Strasbourg et partout en France.">
 <meta name="theme-color" content="#E4E4E1">
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;padding:10px 0}nav a:hover{
 .js .vient.la{opacity:1;transform:none}
 }
 
-/* l'ouverture : l'image bouge sous le pouce, reçoit ses mots, puis prend sa place parmi les quatre pubs. --p va de 0 à 1 au défilement */
+/* l'ouverture : l'image bouge sous le pouce, reçoit ses mots, puis prend sa place parmi les quatre vidéos. --p va de 0 à 1 au défilement */
 .ouv{display:none}
 .scene .haut{--p:0;height:330vh;padding:0}
 .scene .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;display:flex;flex-direction:column;padding:16px var(--m) 20px;padding-bottom:calc(100lvh - 100svh + 20px)}
@@ -78,14 +78,6 @@ nav{display:flex;gap:22px}nav a{text-decoration:none;padding:10px 0}nav a:hover{
 .meme img{aspect-ratio:3/4;object-fit:cover;object-position:50% 25%}
 .champ .petit{margin-top:12px}
 
-.releve .lead{margin-top:20px}.releve .lead+p{margin-top:18px;max-width:44ch}
-.releve figure{margin:44px 0 0}.releve svg{display:block;width:100%;height:auto;overflow:visible}
-.releve path{fill:none;stroke:var(--accent);stroke-width:13;stroke-linecap:round}.releve .use{stroke:#A9A7A1}
-.releve circle{fill:var(--ink)}.releve text{font-size:34px;font-weight:500;letter-spacing:-.02em;fill:var(--muted)}.releve .fort{fill:var(--accent);font-weight:600}
-.releve figcaption{margin-top:14px}
-.scene .releve path{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;transition:stroke-dashoffset .6s cubic-bezier(.3,0,.2,1) calc(var(--i,0)*.35s)}
-.scene .releve circle{opacity:0;transition:opacity .2s calc(var(--i)*.35s)}
-.scene .releve .la path{stroke-dashoffset:0}.scene .releve .la circle{opacity:1}
 
 .idee .film{margin-top:36px}
 .idee .lead{margin-top:20px}
@@ -157,7 +149,6 @@ h1{font-size:min(8vw,11rem)}
 .meme{grid-template-columns:repeat(6,1fr);margin-top:6px}
 .idee .film{grid-column:1/6;grid-row:1;margin:0}
 .idee .texte{grid-column:7/13;grid-row:1;align-self:end}
-.releve .texte{grid-column:1/6}.releve figure{grid-column:7/13;margin:0;align-self:center}.releve text{font-size:25px}
 .face table{margin-top:56px}.face td,.face thead th{font-size:var(--lead);padding-left:20px;padding-right:40px}
 .paires{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
 .demos .tete{display:flex;justify-content:space-between;align-items:end;gap:40px}
@@ -167,7 +158,7 @@ h1{font-size:min(8vw,11rem)}
 .etapes ol{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
 th,td{padding:22px 20px 23px;font-size:var(--lead)}
 
-.cases{grid-template-columns:7fr 5fr;margin-top:56px}.case{padding:40px 32px 36px}.plein ul{grid-template-columns:1fr 1fr;gap:24px 32px}
+.cases{grid-template-columns:5fr 7fr;margin-top:56px}.case{padding:40px 32px 36px}.case+.case ul{grid-template-columns:1fr 1fr;gap:24px 32px}
 .promesse .texte{grid-column:1/8;display:flex;flex-direction:column;justify-content:space-between}
 .promesse img{grid-column:9/13;margin:0;aspect-ratio:4/5}
 .questions h2{grid-column:1/5}.questions div{grid-column:5/13;margin:6px 0 0;columns:2;column-gap:56px}
@@ -186,15 +177,15 @@ th,td{padding:22px 20px 23px;font-size:var(--lead)}
 <section class="haut" id="haut">
   <div class="stage">
   <canvas class="ouv" aria-hidden="true"></canvas>
-  <p class="ouv accroche"><span>Votre pub vend&nbsp;moins&nbsp;?</span> <span>En&nbsp;voici quatre.</span></p>
+  <p class="ouv accroche"><span>Votre produit est&nbsp;bon.</span> <span>Mais qui&nbsp;le&nbsp;sait&nbsp;?</span></p>
   <p class="ouv suite">Descendez, vous allez voir. <small>Image créée par IA, projet démo.</small></p>
   <p class="ouv pas">Je la fais bouger.</p>
   <p class="ouv pas mots">J’écris les mots.</p>
-  <h1>Une photo, quatre&nbsp;pubs&nbsp;vidéo.</h1>
+  <h1>Avec Maison Brun, ils&nbsp;savent.</h1>
   <div class="bas">
     <div class="dire">
-      <p class="lead">Envoyez la photo de votre crème, parfum ou déodorant. Je fais le reste avec l’IA, sans tournage.</p>
-      <a class="btn" data-ecrire="essai" href="#ecrire">Tester 4 vidéos, 290 €</a>
+      <p class="lead">Je fais vivre le compte de votre marque : réels, carrousels, stories, avec vos photos et l’IA. Vous validez, ça part.</p>
+      <a class="btn" data-ecrire="idee" href="#ecrire">Recevoir une idée de post</a>
     </div>
     <div class="quatre">
       <button class="film" type="button" aria-pressed="false" aria-label="Écouter le premier début : le tube seul"><video src="v/debut-4.mp4" poster="v/debut-4.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button>
@@ -209,33 +200,14 @@ th,td{padding:22px 20px 23px;font-size:var(--lead)}
 <section class="champ">
   <div class="g">
     <div class="texte">
-      <h2 class="vient">Tout le monde l’a déjà&nbsp;vue.</h2>
-      <p class="lead vient" style="--r:1">Alors les gens passent. En refaire une, c’est un tournage, un modèle, des semaines. Du coup, la même continue de tourner.</p>
+      <h2 class="vient">Toujours la même&nbsp;photo&nbsp;?</h2>
+      <p class="lead vient" style="--r:1">Un flacon, une liste d’ingrédients, trois lignes. Celui qui ne connaît pas votre produit n’imagine rien. Il passe, et vous ne le saurez jamais.</p>
     </div>
     <div class="sheet">
-      <div class="meme" id="meme"><img src="img/pub.jpg" alt="La même pub, encore et encore" width="360" height="640" loading="lazy"></div>
-      <p class="petit">La même pub, vue douze fois. Image créée par IA, projet démo.</p>
+      <div class="meme" id="meme"><img src="img/pub.jpg" alt="La même photo de produit, encore et encore" width="360" height="640" loading="lazy"></div>
+      <p class="petit">La même photo, postée douze fois. Image créée par IA, projet démo.</p>
     </div>
   </div>
-</section>
-
-<section class="releve g" id="releve">
-  <div class="texte">
-    <h2 class="vient">La suivante est déjà&nbsp;prête.</h2>
-    <p class="lead vient" style="--r:1">Chaque lundi, je lis vos chiffres et je vous livre quatre nouvelles vidéos. Quatre autres attendent de côté. Dès que votre pub fatigue, je vous préviens, et la remplaçante part.</p>
-    <p class="vient" style="--r:2">C’est compris dans le mois. J’ai un accès en lecture seule, et vous le coupez quand vous voulez.</p>
-  </div>
-  <figure class="vient">
-    <svg viewBox="0 0 800 470" role="img" aria-label="Votre pub monte puis retombe. Avant qu’elle retombe, une nouvelle pub prend le relais, puis une autre.">
-      <path class="use" pathLength="1" d="M20 300C70 130 120 96 176 96C262 96 288 330 410 392"/>
-      <path pathLength="1" style="--i:1" d="M226 300C270 130 316 96 368 96C448 96 470 330 592 392"/>
-      <path pathLength="1" style="--i:2" d="M418 300C462 130 508 96 560 96C636 96 652 250 700 318"/>
-      <path pathLength="1" style="--i:3" d="M606 300C650 130 696 96 780 92"/>
-      <circle cx="226" cy="300" r="11" style="--i:1"/><circle cx="418" cy="300" r="11" style="--i:2"/><circle cx="606" cy="300" r="11" style="--i:3"/>
-      <text x="20" y="352">Votre pub</text><text class="fort" x="780" y="54" text-anchor="end">La relève</text>
-    </svg>
-    <figcaption class="petit">Un dessin pour comprendre, pas des résultats.</figcaption>
-  </figure>
 </section>
 
 <section class="face">
@@ -243,29 +215,29 @@ th,td{padding:22px 20px 23px;font-size:var(--lead)}
   <table>
     <thead><tr><th scope="col">Aujourd’hui</th><th scope="col">Avec Maison Brun</th></tr></thead>
     <tbody>
-      <tr><td>Votre pub lâche, et vous le voyez trop tard.</td><td>Je vous préviens, et la suivante est prête.</td></tr>
-      <tr><td>Vous misez tout sur une seule pub.</td><td>Vous en testez quatre, et vous gardez la meilleure.</td></tr>
-      <tr><td>Vous payez un studio, un modèle, une équipe.</td><td>Vous payez 72,50&nbsp;€ la&nbsp;vidéo.</td></tr>
-      <tr><td>Vous payez, et vous découvrez après.</td><td>Vous regardez vos vidéos, et vous payez après.</td></tr>
+      <tr><td>Vous postez quand il vous reste du temps.</td><td>Trois publications par semaine, déjà programmées.</td></tr>
+      <tr><td>Vous montrez le flacon.</td><td>On montre à quoi il sert, et ce qu’il a de plus.</td></tr>
+      <tr><td>Vous cherchez quoi écrire.</td><td>Les textes sont prêts. Vous dites oui, ou vous corrigez.</td></tr>
+      <tr><td>Vous ne savez pas pourquoi un post marche.</td><td>Je vous explique à quoi sert chacun, avant de le faire.</td></tr>
     </tbody>
   </table>
 </section>
 
 <section class="idee g">
   <div class="texte">
-    <h2 class="vient">Une idée, quatre débuts.</h2>
-    <p class="lead vient" style="--r:1">Je garde la même idée et je change les premières secondes. Vous diffusez les quatre, et vous gardez celle qui marche le mieux.</p>
+    <h2 class="vient">Une idée, trois formats.</h2>
+    <p class="lead vient" style="--r:1">Un réel pour être découvert. Un carrousel pour bien expliquer. Une story pour se parler. Je vous dis combien de chaque, et pourquoi.</p>
   </div>
-  <button class="film vient" type="button" aria-pressed="false" aria-label="Écouter la vidéo : une idée, quatre débuts"><video src="v/debuts.mp4" poster="v/debuts.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button>
+  <button class="film vient" type="button" aria-pressed="false" aria-label="Écouter la vidéo : à quoi sert chaque format"><video src="v/contenu.mp4" poster="v/contenu.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button>
 </section>
 
 <section class="demos" id="demos">
-  <div class="tete"><h2 class="vient">Trois photos, trois pubs.</h2>
-  <p class="lead vient" style="--r:1">À gauche, la photo de départ. À droite, la pub. Les trois marques sont inventées.</p></div>
+  <div class="tete"><h2 class="vient">Trois photos, trois réels.</h2>
+  <p class="lead vient" style="--r:1">À gauche, la photo de départ. À droite, le réel. Les trois marques sont inventées.</p></div>
   <div class="paires">
-    <div class="paire vient"><img src="img/tube.jpg" alt="La photo de départ : un tube de crème pour les mains sur une pierre" width="1080" height="1920" loading="lazy"><button class="film" type="button" aria-pressed="false" aria-label="Écouter la pub de la crème"><video src="v/creme.mp4" poster="v/creme.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button><p>Crème mains, projet démo</p></div>
-    <div class="paire vient" style="--r:1"><img src="img/brume.jpg" alt="La photo de départ : un flacon de brume parfumée, une figue et des fleurs d’oranger" width="720" height="1280" loading="lazy"><button class="film" type="button" aria-pressed="false" aria-label="Écouter la pub de la brume"><video src="v/brume.mp4" poster="v/brume.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button><p>Brume parfumée, projet démo</p></div>
-    <div class="paire vient" style="--r:2"><img src="img/deo.jpg" alt="La photo de départ : un déodorant solide au bord d’un lavabo" width="720" height="1280" loading="lazy"><button class="film" type="button" aria-pressed="false" aria-label="Écouter la pub du déodorant"><video src="v/deo.mp4" poster="v/deo.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button><p>Déodorant solide, projet démo</p></div>
+    <div class="paire vient"><img src="img/tube.jpg" alt="La photo de départ : un tube de crème pour les mains sur une pierre" width="1080" height="1920" loading="lazy"><button class="film" type="button" aria-pressed="false" aria-label="Écouter le réel de la crème"><video src="v/creme.mp4" poster="v/creme.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button><p>Crème mains, projet démo</p></div>
+    <div class="paire vient" style="--r:1"><img src="img/brume.jpg" alt="La photo de départ : un flacon de brume parfumée, une figue et des fleurs d’oranger" width="720" height="1280" loading="lazy"><button class="film" type="button" aria-pressed="false" aria-label="Écouter le réel de la brume"><video src="v/brume.mp4" poster="v/brume.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button><p>Brume parfumée, projet démo</p></div>
+    <div class="paire vient" style="--r:2"><img src="img/deo.jpg" alt="La photo de départ : un déodorant solide au bord d’un lavabo" width="720" height="1280" loading="lazy"><button class="film" type="button" aria-pressed="false" aria-label="Écouter le réel du déodorant"><video src="v/deo.mp4" poster="v/deo.jpg" muted loop playsinline preload="none"></video><span class="son">Écouter</span></button><p>Déodorant solide, projet démo</p></div>
   </div>
 </section>
 
@@ -281,12 +253,12 @@ th,td{padding:22px 20px 23px;font-size:var(--lead)}
 </section>
 
 <section class="etapes">
-  <h2 class="vient">Vous envoyez, je fabrique.</h2>
+  <h2 class="vient">Vous envoyez, je crée.</h2>
   <img class="vient" src="img/gamme.jpg" alt="Trois produits de démonstration posés côte à côte : un tube, un flacon, un stick" width="1600" height="2002" loading="lazy">
   <ol>
-    <li class="vient">Vous envoyez les photos de votre produit et le lien de votre site. Je regarde votre marque de près.</li>
-    <li class="vient" style="--r:1">Je vous écris l’idée, les quatre débuts, et la date de livraison. Rien ne se fabrique sans votre oui.</li>
-    <li class="vient" style="--r:2">Vous regardez les quatre vidéos finies. Elles vous plaisent&nbsp;? Vous réglez, et je vous les envoie.</li>
+    <li class="vient">On parle de votre produit : pourquoi vous l’avez créé, et ce qu’il a de plus que les autres.</li>
+    <li class="vient" style="--r:1">Je vous dis quoi poster, combien de fois, et pourquoi. C’est écrit jour par jour.</li>
+    <li class="vient" style="--r:2">Je crée tout avec vos photos. À Strasbourg, je viens les prendre. Vous validez, ça part.</li>
   </ol>
 </section>
 
@@ -294,27 +266,24 @@ th,td{padding:22px 20px 23px;font-size:var(--lead)}
   <h2 class="vient">Le prix, et tout ce qu’il&nbsp;y&nbsp;a&nbsp;dedans.</h2>
   <div class="cases">
     <div class="case plein">
-      <h3><b>290 €</b> L’essai, une fois : 4&nbsp;vidéos</h3>
+      <h3><b>190 €</b> Le plan, une fois</h3>
       <ul>
-        <li><strong>Vous voyez avant de payer.</strong> Je vous montre les quatre vidéos finies, avec un filigrane. Vous réglez si elles vous plaisent.</li>
-        <li><strong>L’audit de votre marque.</strong> Avant d’écrire, je lis votre site, vos pubs en ligne et vos avis. Je reprends les mots de vos clients.</li>
-        <li><strong>Une idée, quatre débuts.</strong> Écrits pour vous. Rien ne se fabrique sans votre oui.</li>
-        <li><strong>Quatre vidéos verticales.</strong> La voix et les textes en français, la mention « images virtuelles » déjà posée.</li>
-        <li><strong>Une date écrite.</strong> Vous savez quel jour vos vidéos arrivent avant de dire oui.</li>
-        <li><strong>Les retouches.</strong> Vous dites ce qui cloche, je reprends. Une série est comprise.</li>
-        <li><strong>Votre étiquette, vérifiée.</strong> Je compare chaque vidéo à votre photo. Si ça a bougé, je refais.</li>
-        <li><strong>Chaque phrase avec sa preuve.</strong> Une page avec ce que dit la vidéo, et ce qui le prouve en face. Vous la gardez en cas de contrôle.</li>
+        <li><strong>Un appel ou une visite.</strong> Votre produit, pourquoi vous l’avez créé, son point fort.</li>
+        <li><strong>Votre compte, regardé de près.</strong> Ce qui va, et ce qui manque.</li>
+        <li><strong>Un mois écrit jour par jour.</strong> Combien de réels, de carrousels, de stories, et à quoi sert chacun.</li>
+        <li><strong>Déduit du premier mois,</strong> si vous continuez avec moi.</li>
       </ul>
-      <a class="btn" data-ecrire="essai" href="#ecrire">Tester 4 vidéos, 290 €</a>
+      <a class="btn" data-ecrire="plan" href="#ecrire">Demander le plan</a>
     </div>
     <div class="case">
-      <h3><b>990 €</b> Le mois : 20&nbsp;vidéos</h3>
+      <h3><b>440 €</b> Le mois : je m’en occupe</h3>
       <ul>
-        <li><strong>La relève.</strong> Vos chiffres lus chaque lundi, quatre vidéos livrées, quatre d’avance.</li>
-        <li><strong>Moins bien que la vôtre&nbsp;? Je refais.</strong> Si les quatre débuts font moins bien que votre pub actuelle, je refais une idée entière sans la facturer.</li>
-        <li><strong>Un visage rien qu’à vous.</strong> Créé pour votre marque, jamais prêté à une autre. Ou votre produit tout seul, si vous préférez.</li>
-        <li><strong>Vingt minutes au téléphone</strong> chaque mois, pour décider de la suite ensemble.</li>
-        <li><strong>Et tout ce qu’il y a dans l’essai,</strong> cinq fois. Ça fait 49,50&nbsp;€ la vidéo. Vous réglez quand les quatre premières vous plaisent, et vous arrêtez quand vous voulez.</li>
+        <li><strong>12 publications :</strong> 4&nbsp;réels, 4&nbsp;carrousels, 4&nbsp;photos. Et 8&nbsp;stories.</li>
+        <li><strong>Les textes écrits, tout programmé.</strong> Rien ne part sans votre accord.</li>
+        <li><strong>Les photos.</strong> À Strasbourg, je viens une fois par mois. Ailleurs, je vous envoie la liste, et vous les faites au téléphone.</li>
+        <li><strong>Le plan est compris.</strong></li>
+        <li><strong>Sans engagement.</strong> Vous arrêtez quand vous voulez, avant le mois suivant.</li>
+        <li><strong>Pas compris :</strong> répondre aux commentaires et aux messages, et le budget de publicité.</li>
       </ul>
       <a class="btn clair" data-ecrire="mois" href="#ecrire">Parler du mois</a>
     </div>
@@ -337,21 +306,20 @@ th,td{padding:22px 20px 23px;font-size:var(--lead)}
 <section class="questions g" id="questions">
   <h2 class="vient">Vos questions.</h2>
   <div>
-    <p><strong>Est-ce que ça se voit que c’est de l’IA ?</strong> Regardez les démos et jugez. De toute façon, c’est toujours écrit sur l’image.</p>
-    <p><strong>Mon flacon va changer ?</strong> Non. Je compare chaque vidéo à votre photo : l’étiquette, le bouchon, la couleur. Si quelque chose a bougé, je refais.</p>
-    <p><strong>Et si ça ne me plaît pas ?</strong> Vous me dites ce qui cloche et je reprends. Si ça ne vous va toujours pas, vous ne payez pas l’essai.</p>
+    <p><strong>Vous avez déjà des clients ?</strong> Pas encore. Maison Brun vient de commencer. Regardez les démos, et jugez sur le travail.</p>
+    <p><strong>C’est fait avec l’IA ?</strong> Oui, et c’est écrit dessus. L’IA fait le décor et le mouvement. Votre produit, ce sont vos photos. Vous préférez sans ? On garde vos photos.</p>
+    <p><strong>Mon flacon va changer ?</strong> Non. Je compare chaque image à votre photo : l’étiquette, le bouchon, la couleur. Si quelque chose a bougé, je refais.</p>
+    <p><strong>Ça part sans mon accord ?</strong> Jamais. Vous voyez tout avant.</p>
     <p><strong>Je peux dire que ma crème répare la peau ?</strong> Seulement si vous pouvez le prouver. Sinon, je montre la texture, le geste, le format.</p>
-    <p><strong>Vous lancez les pubs à ma place ?</strong> Non. Vous gardez votre compte et votre budget. Avec le mois, je lis vos chiffres, c’est tout. Je ne peux rien toucher.</p>
-    <p><strong>« Moins bien que ma pub », ça se mesure comment ?</strong> Même budget, même public, sept jours. On compare ce que coûte un achat. Si les quatre perdent, je refais une idée, une fois par mois.</p>
-    <p><strong>Le mois, c’est pour qui ?</strong> Pour une marque qui fait déjà de la pub toutes les semaines. Si votre budget est trop petit pour tester quatre vidéos par lundi, je vous le dis, et vous restez à l’essai.</p>
-    <p><strong>Je peux arrêter le mois ?</strong> Oui. Vous prévenez avant le mois suivant, et c’est fini.</p>
+    <p><strong>L’idée de post est vraiment gratuite ?</strong> Oui. Vous m’écrivez le nom d’un produit déjà en vente, je vous réponds avec une idée en quelques lignes. Le mois complet, c’est le plan.</p>
+    <p><strong>Je peux arrêter ?</strong> Oui. Vous prévenez avant le mois suivant, et c’est fini.</p>
   </div>
 </section>
 
 <section class="fin" id="ecrire">
-  <h2 class="vient">Envoyez-moi votre produit.</h2>
-  <p class="lead vient" style="--r:1">Je m’appelle Andy Brun, je suis à Strasbourg. C’est moi qui fabrique, et c’est moi qui réponds.</p>
-  <a class="btn" data-ecrire="essai" href="#ecrire">Écrire sur WhatsApp</a>
+  <h2 class="vient">Écrivez-moi le nom de votre produit.</h2>
+  <p class="lead vient" style="--r:1">Je m’appelle Andy Brun, je suis à Strasbourg. C’est moi qui réponds, avec une idée de post faite pour lui.</p>
+  <a class="btn" data-ecrire="idee" href="#ecrire">Écrire sur WhatsApp</a>
 </section>
 </main>
 
@@ -363,7 +331,7 @@ th,td{padding:22px 20px 23px;font-size:var(--lead)}
 <script>
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches
 // le numéro d'Andy, déjà public sur ses autres sites
-document.querySelectorAll('[data-ecrire]').forEach(a => a.href = 'https://wa.me/33630835978?text=' + encodeURIComponent(a.dataset.ecrire === 'mois' ? 'Bonjour, je voudrais parler des 20 vidéos par mois. Voici ma marque : ' : 'Bonjour, je voudrais tester 4 vidéos pour ma marque. Voici mon produit : '))
+document.querySelectorAll('[data-ecrire]').forEach(a => a.href = 'https://wa.me/33630835978?text=' + encodeURIComponent({ idee: 'Bonjour, voici le nom de mon produit : ', plan: 'Bonjour, je voudrais le plan pour ma marque : ', mois: 'Bonjour, je voudrais parler du mois pour ma marque : ' }[a.dataset.ecrire]))
 const meme = document.getElementById('meme'); for (let i = 1; i < 12; i++) { const c = meme.firstElementChild.cloneNode(); c.alt = ''; c.style.opacity = 1 - i * .08; meme.append(c) }
 const films = [...document.querySelectorAll('.film')]
 const dire = (f, on) => { f.setAttribute('aria-pressed', on); f.querySelector('.son').textContent = on ? 'Couper' : 'Écouter'; f.querySelector('video').muted = !on }
@@ -419,7 +387,7 @@ if (!calme) {
   const pas = t => { const d = Math.min(64, t - avant); avant = t; p += (but - p) * (1 - Math.exp(-d / 80)); if (Math.abs(but - p) < .0004) p = but; dessine(); if (p !== but) requestAnimationFrame(pas); else tourne = false }
   const lance = () => { if (!photo.complete || !photo.width || !plein) return; toile.style.background = 'none'; if (!tourne) { tourne = true; avant = performance.now(); requestAnimationFrame(pas) } }
   addEventListener('scroll', () => { vise(); lance() }, { passive: true }); addEventListener('resize', mesure); document.fonts.ready.then(mesure); mesure()
-  // au clavier, on arrive directement sur les quatre pubs
+  // au clavier, on arrive directement sur les quatre vidéos
   haut.addEventListener('focusin', () => { if (but < .9) scrollTo({ top: haut.offsetTop + haut.offsetHeight - H, behavior: 'instant' }) })
 }
 </script>
